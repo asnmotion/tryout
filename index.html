@@ -48,8 +48,27 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
 .xs{margin-top:16px;background:#2E2116;color:#FFF6E6;border-radius:24px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .xs h3{margin:0;font-size:20px}.xs p{margin:4px 0 0;color:#E8D5B5;font-size:14px}
 </style>
+<style>
+.asnbar{--ab-bg:var(--card);--ab-line:var(--line);--ab-ink:var(--ink);--ab-ink2:var(--muted)}
+.asnbar{background:var(--ab-bg,#FDF6EB);border-bottom:2px solid var(--ab-line,#DEC69E);padding-top:env(safe-area-inset-top,0px);font-family:"Poppins","Segoe UI",system-ui,sans-serif}
+.asnbar-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:6px;min-height:56px}
+.ab-brand{display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:15px;color:var(--ab-ink,#3A2A1C);margin-right:auto;flex:none}
+.ab-brand img{width:30px;height:30px;border-radius:9px;display:block}
+.asnbar nav{display:flex;gap:2px}
+.asnbar nav a{font-weight:700;font-size:13.5px;color:var(--ab-ink2,#5E4A36);text-decoration:none;padding:8px;border-radius:10px;min-height:40px;display:flex;align-items:center;white-space:nowrap}
+.asnbar nav a[aria-current]{color:var(--ab-ink,#3A2A1C);box-shadow:inset 0 -3px 0 #F6A424;border-radius:10px 10px 0 0}
+.ab-cta{flex:none;font:inherit;cursor:pointer;border:0;background:#F6A424;color:#3A2A1C;font-weight:800;font-size:13.5px;text-decoration:none;padding:8px 13px;border-radius:12px;box-shadow:0 3px 0 #C9801A;min-height:40px;display:flex;align-items:center;white-space:nowrap;margin-left:2px}
+.asnbar a:focus-visible,.ab-cta:focus-visible{outline:3px solid #3A2A1C;outline-offset:2px}
+@media (max-width:420px){.ab-brand span{display:none}.asnbar nav a{padding:8px 6px;font-size:13px}.ab-cta{padding:8px 10px;font-size:13px}}
+@media (max-width:420px){.asnbar nav a.ab-home{display:none}}
+</style>
+<header class="asnbar" id="asnbar"><div class="asnbar-in">
+ <a class="ab-brand" href="https://asnmotion.my.id/" aria-label="asn.motion, ke beranda"><img src="https://asnmotion.my.id/favicon.svg" alt="" width="30" height="30"><span>asn.motion</span></a>
+ <nav aria-label="Menu utama"><a class=ab-home href="https://asnmotion.my.id/">Beranda</a><a href="https://asnmotion.my.id/cek-formasi/">Cari Formasi</a><a href="https://asnmotion.my.id/tryout/" aria-current=page>Tryout</a></nav>
+ <a class="ab-cta" href="https://asnmotion.my.id/#pilih">Produk</a>
+</div></header>
 <main id="home" class="wrap">
- <div class="top"><a class="wm" href="https://asnmotion.my.id/">@asn.motion</a><span class="cd" id="cd">SKD 2–21 Feb 2027</span></div>
+ <div class="top" style="justify-content:flex-end;padding-top:14px"><span class="cd" id="cd">SKD 2–21 Feb 2027</span></div>
  <section class="hero">
   <div><h1>Tryout SKD <span>CPNS 2026</span> gratis</h1>
    <p>10 paket, format sama dengan SKD 2026: 110 soal dalam 100 menit, lengkap dengan nilai per subtes dan pembahasan yang nyambung ke ebook.</p>
@@ -196,7 +215,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let hist=store.get("to-hist",{}), ready=[], cur=null, P=null, i=0, tick=null;
 const toast=(t,ms=2600)=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)};
-const show=id=>{for(const s of ["home","exam","result","review"])$(s).hidden=s!==id;scrollTo(0,0)};
+const show=id=>{for(const s of ["home","exam","result","review"])$(s).hidden=s!==id;$("asnbar")&&($("asnbar").hidden=id==="exam");scrollTo(0,0)};
 const fmtT=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")};
 // ---------- server: peringkat & kode sinkron ----------
 async function api(path,body){
