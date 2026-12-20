@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
 .kil{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-color:var(--or)!important;background:linear-gradient(135deg,var(--card),var(--card2))!important}.kil h3{margin:6px 0 0}.kil .row{display:flex;gap:8px}
+.sbx{border-color:var(--line)}.sbx .sg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.sbx .sg button{min-height:42px;padding:8px 14px}.sbx .sg button.on{outline:3px solid var(--or);outline-offset:1px}
 .kr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.kr:last-child{border:0}.kr b{font-size:20px}
 .pk{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;gap:10px}
 .pk h3{margin:0;font-size:20px;font-weight:800}.pk .meta{font-size:13px;color:var(--muted)}.pk .best{font-size:14px;font-weight:700}
@@ -84,6 +85,7 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
  </section>
  <div id="resume" hidden></div>
  <div id="kilatBox"></div>
+ <div id="subBox"></div>
  <h2 class="sec">Pilih paket</h2><p class="mut" style="margin:0">Kerjakan berurutan atau acak. Progresmu tersimpan otomatis, dan percobaan pertama mode Simulasi masuk peringkat peserta.</p>
  <div class="grid" id="pkgs"></div>
  <div class="xs"><div><h3>Mau skornya naik?</h3><p>Setiap pembahasan menunjuk subbab Ebook SKD Tanpa Drama yang perlu kamu pelajari.</p></div><a class="btn" href="https://lynk.id/asnmotion/qkm74wx2w51j" target="_blank" rel="noopener">Lihat ebook</a></div>
@@ -307,6 +309,43 @@ function renderKilat(fresh){const r=score(P,cur.ans),c=r.c,nT=P.items.filter(q=>
  $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("kShare").onclick=shareTryout;
  $("kToFull").onclick=()=>{hit("web_kilat_ke_tryout");openPrep(nx)};
  show("result");if(fresh)toast("Latihan kilat selesai. Cek pembahasannya, yuk.")}
+// ---------- latihan per subtes (acak dari semua paket; tidak masuk peringkat)
+const SUBN={TWK:30,TIU:35,TKP:45},subDur=n=>Math.ceil(100*n/110)*60000;
+let subSel={s:"TIU",n:10};
+function subCard(){const h=store.get("to-sub",{}),last=h[subSel.s];const full=SUBN[subSel.s];
+ const btn=(k,v,lbl)=>`<button class="btn ${subSel[k]===v?"on":"gh"}" data-${k}="${v}">${lbl}</button>`;
+ return `<article class="card sbx"><span class="tag go">🎯 Latihan per subtes</span><h3 style="margin:6px 0 0">Fokus tambal subtes terlemahmu</h3><p class="mut" style="margin:4px 0 0;font-size:14px">Soal diacak dari 10 paket. Hasilnya dibandingkan dengan ambang batas subtes itu.</p>
+ <div class="sg">${btn("s","TWK","TWK")}${btn("s","TIU","TIU")}${btn("s","TKP","TKP")}</div>
+ <div class="sg">${btn("n",10,"10 soal")}${btn("n",20,"20 soal")}${btn("n",full,full+" soal (set penuh)")}</div>
+ <p class="mut" style="margin:6px 0 10px;font-size:14px">Waktu ${Math.ceil(100*subSel.n/110)} menit${last?` · terakhir: <b>${last.pct}%</b> dari target (${last.n} soal)`:""}</p>
+ <button class="btn" id="subGo">Mulai latihan ${subSel.s}</button></article>`}
+function bindSub(){const b=$("subBox");b.innerHTML=subCard();
+ b.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{subSel.s=x.dataset.s;if(![10,20].includes(subSel.n))subSel.n=SUBN[subSel.s];bindSub()});
+ b.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>{subSel.n=+x.dataset.n;bindSub()});$("subGo").onclick=startSub}
+async function buildSub(sub,n){const rd=(typeof ready!=="undefined"&&ready.length)?ready:[1];
+ const ps=await Promise.all(rd.map(k=>loadPkg(k).catch(()=>null)));const pool=[];ps.forEach(p=>p&&p.items.forEach(q=>{if(q.sub===sub)pool.push(q)}));
+ if(!pool.length)throw new Error("kosong");const items=[];while(items.length<n&&pool.length)items.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ return {no:"sub",title:"Latihan "+sub,items}}
+async function startSub(){const {s,n}=subSel;let pk;try{pk=await buildSub(s,n)}catch(e){toast("Soal gagal dimuat. Periksa koneksi lalu coba lagi.");return}
+ const D=subDur(pk.items.length);P=pk;cur={n:"sub",mode:"sub",sub:s,dur:D,ans:{},ragu:{},start:Date.now(),end:Date.now()+D,checked:{}};i=0;hit("web_sub_mulai_"+s);
+ $("exT").textContent="Latihan "+s+" · "+pk.items.length+" soal";$("timer").hidden=false;show("exam");renderQ();renderNums();startTimer()}
+function subRes(){const r=score(P,cur.ans),s=cur.sub,n=P.items.length,got=r.s[s],tgt=PG[s]*n/SUBN[s],pct=Math.round(got/tgt*100);return {r,s,n,got,tgt,pct}}
+function finishSub(){clearInterval(tick);cur.used=Math.min(cur.dur,Date.now()-cur.start);const x=subRes();
+ const h=store.get("to-sub",{});h[x.s]={pct:x.pct,n:x.n,at:Date.now()};store.set("to-sub",h);hit("web_sub_selesai_"+x.s);renderSub(true)}
+function renderSub(fresh){const {r,s,n,got,tgt,pct}=subRes(),c=r.c[s],ok=got>=tgt,f1=v=>v.toLocaleString("id-ID",{maximumFractionDigits:1});
+ const tops=Object.entries(r.top).map(([k,v])=>{const [t,ref,sb]=k.split("|");return {t,ref,s:sb,p:v.got/v.max}}).sort((a,b)=>a.p-b.p).filter(t=>t.p<1).slice(0,3);
+ const nx=(ready.find(k=>!(hist[k]||[]).length))||ready[0]||1,oth=["TWK","TIU","TKP"].filter(k=>k!==s);
+ const line=s==="TKP"?`Rata-rata <b>${f1(got/n)}</b>/5 per soal · target ±${f1(PG.TKP/SUBN.TKP)}`:`Benar <b>${c[0]}</b>/${n} · salah ${c[1]} · kosong ${c[2]}`;
+ $("resIn").innerHTML=`<div class="top" style="margin-bottom:14px"><button class="btn gh" id="back1">‹ Beranda</button><span class="cd">Latihan ${s} · ${n} soal</span></div>
+ <section class="card" style="margin-top:0"><span class="mut">Nilai ${s}</span><div class="total">${got}<small>/${n*5}</small></div><p class="mut" style="margin:0 0 6px;font-size:14px">Waktu ${fmtT(cur.used||0)} dari ${fmtT(cur.dur)}</p>
+  <div class="kr"><span class="chip ${s}">${s}</span><span>${line}</span><span class="tag ${ok?"ok":"no"}">${ok?"Sesuai target":"Perlu ditambal"}</span></div>
+  <p class="mut" style="font-size:13px;margin:10px 0 0">Target = ambang batas ${s} (${PG[s]} dari ${SUBN[s]} soal, KepmenPANRB 674/2026) disetarakan ke ${n} soal, yaitu ${f1(tgt)}. Nilaimu ${pct}% dari target.${n<SUBN[s]?" Makin banyak soal, makin akurat gambarannya.":""}</p></section>
+ ${tops.length?`<div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0 0 8px">${tops.map(t=>`<span class="chip ${t.s}">${t.s}</span> ${esc(t.t)} (ebook ${t.ref})`).join(" · ")}</p><a class="btn gh" href="${EBOOK}" target="_blank" rel="noopener">Lihat ebook SKD Tanpa Drama</a></div>`:""}
+ <div class="card"><h3>Lanjut latihan</h3><div class="ract" style="margin-top:6px"><button class="btn" id="sAgain">Ulangi ${s} (soal baru)</button>${oth.map(k=>`<button class="btn gh" data-o="${k}">Coba ${k}</button>`).join("")}<button class="btn gh" id="sFull">Tryout #${nx} (110 soal)</button><button class="btn gh" id="toRev">Pembahasan</button></div></div>
+ <p class="note">Latihan per subtes tidak masuk peringkat. Skor ini dari soal latihan @asn.motion, bukan prediksi resmi.</p>`;
+ $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("sAgain").onclick=()=>{subSel={s,n};startSub()};
+ $("resIn").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{subSel={s:b.dataset.o,n:10};startSub()});
+ $("sFull").onclick=()=>{hit("web_sub_ke_tryout");openPrep(nx)};show("result");if(fresh)toast("Latihan "+s+" selesai. Cek pembahasannya, yuk.")}
 function jalur(s){const p={TWK:s.TWK/PG.TWK*100,TIU:s.TIU/PG.TIU*100,TKP:s.TKP/PG.TKP*100};const v=Object.values(p),mn=Math.min(...v),mx=Math.max(...v);
  if(mx-mn<=10)return {j:"D",name:"Seimbang",why:"Persen ketiga subtesmu beda tipis."};const w=Object.keys(p).find(k=>p[k]===mn);
  return {j:{TIU:"A",TWK:"B",TKP:"C"}[w],name:"Fokus "+w,why:w+" paling jauh dari ambang batasnya ("+Math.round(mn)+"%)."}}
@@ -324,7 +363,8 @@ async function renderHome(){
   ${best!=null?`<div class="best">Skor terbaik <b>${best}</b><span class="mut">/550</span></div>`:""}
   <div class="row">${ok?`<button class="btn" data-start="${n}">${hs.length?"Ulangi":"Mulai"}</button>${last?`<button class="btn gh" data-res="${n}">Hasil terakhir</button>`:""}`:`<span class="mut" style="font-size:13px">Paket sedang disiapkan.</span>`}</div></article>`}
  $("pkgs").innerHTML=h;
- $("kilatBox").innerHTML=kilatCard();$("kilGo").onclick=startKilat;
+ $("kilatBox").innerHTML=kilatCard();$("kilGo").onclick=startKilat;bindSub();
+ if(location.hash==="#subtes")setTimeout(()=>$("subBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
  if(location.hash==="#kilat")setTimeout(()=>$("kilatBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
  $("pkgs").querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>openPrep(+b.dataset.start));
  $("pkgs").querySelectorAll("[data-res]").forEach(b=>b.onclick=async()=>{const n=+b.dataset.res,last=hist[n].slice(-1)[0];P=await loadPkg(n);cur={n,mode:last.mode,ans:last.ans,ragu:last.ragu||{},used:last.used,entry:last};renderResult(false)});
@@ -342,8 +382,8 @@ async function startExam(n,mode,resume){
  store.set("to-run",cur);i=resume&&resume.i||0;$("exT").textContent="Tryout SKD #"+n+(mode==="lat"?" · Latihan":"");
  $("timer").hidden=mode!=="sim";show("exam");renderQ();renderNums();startTimer();
 }
-function save(){cur.i=i;if(cur.mode!=="kilat")store.set("to-run",cur)}
-function startTimer(){clearInterval(tick);if(cur.mode!=="sim"&&cur.mode!=="kilat")return;let w10=false,w1=false;
+function save(){cur.i=i;if(cur.mode!=="kilat"&&cur.mode!=="sub")store.set("to-run",cur)}
+function startTimer(){clearInterval(tick);if(cur.mode!=="sim"&&cur.mode!=="kilat"&&cur.mode!=="sub")return;let w10=false,w1=false;
  const f=()=>{const left=cur.end-Date.now();$("timer").textContent=fmtT(left);$("timer").classList.toggle("warn",left<5*60000);
   if(cur.mode==="sim"&&left<10*60000&&!w10){w10=true;if(left>9*60000)toast("Sisa waktu 10 menit. Pastikan semua soal terisi.")}
   if(left<60000&&!w1){w1=true;toast("Sisa 1 menit!")}
@@ -379,7 +419,7 @@ function askFinish(){const by={TWK:[0,0],TIU:[0,0],TKP:[0,0]};P.items.forEach((q
  $("confBody").innerHTML=`<div class="sum">${["TWK","TIU","TKP"].map(s=>`<div><b>${by[s][0]}/${by[s][1]}</b><span class="chip ${s}">${s}</span></div>`).join("")}</div>
  <p>${kosong?`<b>${kosong} soal masih kosong.</b> Soal kosong bernilai 0, jadi lebih baik tetap diisi.`:"Semua soal sudah terisi."}${ragu?` Ada ${ragu} soal yang kamu tandai ragu.`:""}</p>`;$("confirm").hidden=false}
 $("doFinish").onclick=()=>{$("confirm").hidden=true;finish()};
-function finish(){if(cur.mode==="kilat")return finishKilat();clearInterval(tick);cur.used=cur.mode==="sim"?Math.min(DUR,Date.now()-cur.start):Date.now()-cur.start;const r=score(P,cur.ans);
+function finish(){if(cur.mode==="kilat")return finishKilat();if(cur.mode==="sub")return finishSub();clearInterval(tick);cur.used=cur.mode==="sim"?Math.min(DUR,Date.now()-cur.start):Date.now()-cur.start;const r=score(P,cur.ans);
  const e={at:Date.now(),mode:cur.mode,tot:r.tot,s:r.s,pass:r.pass,ans:cur.ans,ragu:cur.ragu,used:cur.used,cid:newCid()};cur.entry=e;
  (hist[cur.n]=hist[cur.n]||[]).push(e);hist[cur.n]=hist[cur.n].slice(-5);store.set("to-hist",hist);store.del("to-run");hit("web_tryout_selesai");renderResult(true)}
 addEventListener("keydown",e=>{if($("exam").hidden||!$("confirm").hidden||e.target.tagName==="INPUT")return;const k=e.key.toUpperCase();
@@ -464,14 +504,14 @@ function renderMail(){
 // ---------- pembahasan
 function renderReview(f){const F=[["all","Semua"],["wrong","Salah"],["ragu","Ragu"],["empty","Kosong"],["TWK","TWK"],["TIU","TIU"],["TKP","TKP"]];
  const list=P.items.map((q,k)=>({q,k,a:cur.ans[k]})).filter(({q,k,a})=>f==="all"||f===q.sub||(f==="ragu"&&cur.ragu[k])||(f==="empty"&&a==null)||(f==="wrong"&&a!=null&&(q.sub==="TKP"?q.w[a]<5:a!==q.key)));
- $("revIn").innerHTML=`<div class="top" style="margin-bottom:10px"><button class="btn gh" id="back2">‹ Hasil</button><span class="cd">${cur.mode==="kilat"?"Pembahasan latihan kilat":"Pembahasan #"+cur.n}</span></div>
+ $("revIn").innerHTML=`<div class="top" style="margin-bottom:10px"><button class="btn gh" id="back2">‹ Hasil</button><span class="cd">${cur.mode==="kilat"?"Pembahasan latihan kilat":cur.mode==="sub"?"Pembahasan latihan "+cur.sub:"Pembahasan #"+cur.n}</span></div>
  <div class="filt">${F.map(([v,t])=>`<button data-f="${v}" class="${v===f?"on":""}">${t}</button>`).join("")}</div>
  <p class="mut" style="margin:0">${list.length} soal ditampilkan.</p>
  ${list.map(({q,k,a})=>{const st=a==null?'<span class="badge k">Kosong</span>':q.sub==="TKP"?`<span class="badge ${q.w[a]===5?"b":"r"}">Nilai ${q.w[a]}</span>`:a===q.key?'<span class="badge b">Benar</span>':'<span class="badge s">Salah</span>';
   return `<article class="rv"><div class="qh"><span class="no"><span class="chip ${q.sub}">${q.sub}</span> Soal ${k+1} · <span class="mut">${esc(q.topik)}</span></span><span>${cur.ragu[k]?'<span class="badge r">Ragu</span> ':""}${st}</span></div>
   <div class="qt">${q.q}</div><div class="opts">${q.opts.map((o,j)=>{let c="";if(q.sub==="TKP"){if(q.w[j]===5)c=" ok";else if(a===j)c=" bad"}else{if(j===q.key)c=" ok";else if(a===j)c=" bad"}
    return `<div class="op${c}${a===j?" sel":""}"><span class="L">${L[j]}</span><span class="tx">${o}${a===j?' <span class="mut" style="font-size:12px">(jawabanmu)</span>':""}</span>${q.sub==="TKP"?`<span class="w">nilai ${q.w[j]}</span>`:""}</div>`}).join("")}</div>${expHTML(q)}</article>`}).join("")}`;
- $("back2").onclick=()=>cur.mode==="kilat"?renderKilat(false):renderResult(false);$("revIn").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>renderReview(b.dataset.f));show("review")}
+ $("back2").onclick=()=>cur.mode==="kilat"?renderKilat(false):cur.mode==="sub"?renderSub(false):renderResult(false);$("revIn").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>renderReview(b.dataset.f));show("review")}
 
 renderSync();renderHome();hit("web_tryout_view");flushPending();
 }
