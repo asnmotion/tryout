@@ -6,14 +6,14 @@
 <meta name="description" content="Tryout SKD CPNS 2026 gratis: 10 paket, 110 soal, 100 menit, nilai per subtes, peringkat peserta, dan pembahasan lengkap.">
 <meta property="og:title" content="Tryout SKD CPNS 2026 gratis · @asn.motion">
 <meta property="og:description" content="10 paket format SKD 2026. Nilai per subtes, peringkat antarpeserta, pembahasan nyambung ke ebook.">
-<meta property="og:url" content="https://asnmotion.my.id/tryout/">
+<meta property="og:url" content="https://asnmotion.my.id/tryout/"><meta property="og:type" content="website"><meta property="og:image" content="https://asnmotion.my.id/img/og-tryout.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://asnmotion.my.id/tryout/"><meta name="theme-color" content="#F6A424">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE tenang dan menyemangati, seperti kakak tingkat (Mail); IDEA ruang ujian CAT yang tidak menegangkan;
    PICTURE kartu soal besar + panel nomor; COLOUR krem asn.motion, oranye, coklat tua, hijau/biru/merah per subtes;
    TYPE Poppins; LAYOUT satu kolom di HP, dua kolom (soal + panel nomor) di layar lebar */
-:root{color-scheme:light dark;--bg:light-dark(#F3E7D0,#17120E);--card:light-dark(#FFFCF6,#241C15);--card2:light-dark(#F7EEDC,#2E241B);--line:light-dark(#E3CFA8,#45372A);--ink:light-dark(#2E2116,#F3E7D0);--muted:light-dark(#86684A,#BFA27F);--or:#F6A424;--ors:#C9801A;--red:#C8442B;--grn:#2E8B57;--blu:#2F6FB0;--twk:#C8442B;--tiu:#2F6FB0;--tkp:#2E8B57;--fs:17px}
+:root{color-scheme:light dark;--bg:light-dark(#F3E7D0,#17120E);--card:light-dark(#FFFCF6,#241C15);--card2:light-dark(#F7EEDC,#2E241B);--line:light-dark(#E3CFA8,#45372A);--ink:light-dark(#2E2116,#F3E7D0);--muted:light-dark(#7A5C3E,#BFA27F);--or:#F6A424;--ors:#C9801A;--red:#C8442B;--grn:#2E8B57;--blu:#2F6FB0;--twk:#C8442B;--tiu:#2F6FB0;--tkp:#2E8B57;--fs:17px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 [hidden]{display:none!important}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -44,6 +44,7 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
 .sbx{border-color:var(--line)}.sbx .sg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.sbx .sg button{min-height:42px;padding:8px 14px}.sbx .sg button.on{outline:3px solid var(--or);outline-offset:1px}
 .kr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.kr:last-child{border:0}.kr b{font-size:20px}
 .pk{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;gap:10px}
+@media (max-width:560px){#pkgs{grid-template-columns:1fr 1fr;gap:10px}#pkgs .pk{padding:14px;gap:6px;border-radius:18px}#pkgs .pk h3{font-size:17px}#pkgs .pk .row .btn{padding:8px 14px;min-height:40px}#pkgs .pk .tag{font-size:10.5px;padding:2px 6px}}
 .pk h3{margin:0;font-size:20px;font-weight:800}.pk .meta{font-size:13px;color:var(--muted)}.pk .best{font-size:14px;font-weight:700}
 .pk .best b{font-size:22px}.pk.soon{opacity:.6;box-shadow:none;border-style:dashed}.pk .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;background:var(--card2)}.tag.ok{background:#DCF1E4;color:#1F6B41}.tag.no{background:#FBE0DA;color:#9C2F1C}.tag.go{background:#FFE7BD;color:#8A5300}
@@ -75,7 +76,7 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
  <section class="hero">
   <div><h1>Tryout SKD <span>CPNS 2026</span> gratis</h1>
    <p>10 paket, format sama dengan SKD 2026: 110 soal dalam 100 menit, lengkap dengan nilai per subtes dan pembahasan yang nyambung ke ebook.</p>
-   <div class="nick"><input id="nickIn" maxlength="20" placeholder="Nama panggilan untuk peringkat" aria-label="Nama panggilan"><button class="btn gh" id="nickSave">Simpan</button></div>
+   <div class="nick"><input id="nickIn" maxlength="20" placeholder="Nama panggilan" aria-label="Nama panggilan"><button class="btn gh" id="nickSave">Simpan</button></div>
    <div class="sync" id="syncBox" hidden></div>
   </div>
   <div class="facts">
@@ -359,7 +360,7 @@ async function renderHome(){
   $("resume").innerHTML=`<div class="card" style="border-color:var(--or)"><h3>Tryout #${run.n} belum selesai</h3><p class="mut" style="margin:4px 0 10px">${Object.keys(run.ans).length} soal sudah dijawab${left!=null?` · sisa waktu ${fmtT(left)}`:" · mode latihan"}.</p><div class="ract" style="margin-top:0"><button class="btn" id="cont">Lanjutkan</button><button class="btn gh" id="drop">Hapus progres</button></div></div>`;
   $("cont").onclick=()=>startExam(run.n,run.mode,run);$("drop").onclick=()=>{store.del("to-run");renderHome()}}else $("resume").hidden=true;
  let h="";for(let n=1;n<=TOTAL_PKG;n++){const ok=ready.includes(n),hs=hist[n]||[],best=hs.length?Math.max(...hs.map(x=>x.tot)):null,last=hs[hs.length-1];
-  h+=`<article class="pk${ok?"":" soon"}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>Tryout #${n}</h3>${ok?(last?`<span class="tag ${last.pass?"ok":"no"}">${last.pass?"Lolos ambang":"Belum lolos"}</span>`:`<span class="tag go">Baru</span>`):`<span class="tag">Segera</span>`}</div>
+  h+=`<article class="pk${ok?"":" soon"}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>Tryout #${n}</h3>${ok?(last?`<span class="tag ${last.pass?"ok":"no"}">${last.pass?"Lolos ambang":"Belum lolos"}</span>`:``):`<span class="tag">Segera</span>`}</div>
   <div class="meta">110 soal · 100 menit${hs.length?` · dikerjakan ${hs.length}×`:""}</div>
   ${best!=null?`<div class="best">Skor terbaik <b>${best}</b><span class="mut">/550</span></div>`:""}
   <div class="row">${ok?`<button class="btn" data-start="${n}">${hs.length?"Ulangi":"Mulai"}</button>${last?`<button class="btn gh" data-res="${n}">Hasil terakhir</button>`:""}`:`<span class="mut" style="font-size:13px">Paket sedang disiapkan.</span>`}</div></article>`}
