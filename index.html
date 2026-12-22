@@ -88,7 +88,7 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
  <div id="subBox"></div>
  <h2 class="sec">Pilih paket</h2><p class="mut" style="margin:0">Kerjakan berurutan atau acak. Progresmu tersimpan otomatis, dan percobaan pertama mode Simulasi masuk peringkat peserta.</p>
  <div class="grid" id="pkgs"></div>
- <div class="xs"><div><h3>Mau skornya naik?</h3><p>Setiap pembahasan menunjuk subbab Ebook SKD Tanpa Drama yang perlu kamu pelajari.</p></div><a class="btn" href="https://lynk.id/asnmotion/qkm74wx2w51j" target="_blank" rel="noopener">Lihat ebook</a></div>
+ <div class="xs"><div><h3>Mau skornya naik?</h3><p>Setiap pembahasan menunjuk subbab Ebook SKD Tanpa Drama yang perlu kamu pelajari.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://lynk.id/asnmotion/qkm74wx2w51j" target="_blank" rel="noopener">Lihat ebook</a><a class="btn" id="hBundle" href="https://lynk.id/asnmotion/27ey11exnnvv" target="_blank" rel="noopener" style="background:transparent;color:#FFF6E6;border:2px solid #FFF6E6">Bundle hemat · Rp59.000</a></div></div>
  <p class="note">Soal ditulis ulang oleh @asn.motion mengikuti kisi-kisi SKD 2026 (KepmenPANRB 674/2026). Ini soal latihan, bukan soal asli BKN, dan skor tryout tidak menjamin hasil SKD.</p>
 </main>
 
@@ -209,7 +209,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{te
 
 <script>
 {
-const EBOOK="https://lynk.id/asnmotion/qkm74wx2w51j", PLANNER="https://lynk.id/asnmotion/ko78jojzyrjy", PAKET="https://lynk.id/asnmotion/eem9060ppoy2";
+const EBOOK="https://lynk.id/asnmotion/qkm74wx2w51j", PLANNER="https://lynk.id/asnmotion/ko78jojzyrjy", PAKET="https://lynk.id/asnmotion/eem9060ppoy2", BUNDLE="https://lynk.id/asnmotion/27ey11exnnvv";
 const TO_API = "https://formasi-pro.asnmotion.workers.dev";  // diisi otomatis oleh output/formasi-pro-server/deploy.py
 const TO_API_ALT = "https://api.asnmotion.my.id";  // domain sendiri (opsional), juga diisi deploy.py
 const ONLINE=!!(TO_API||TO_API_ALT);
@@ -296,18 +296,19 @@ function finishKilat(){clearInterval(tick);cur.used=Math.min(KDUR,Date.now()-cur
 function renderKilat(fresh){const r=score(P,cur.ans),c=r.c,nT=P.items.filter(q=>q.sub==="TKP").length||1,tkAvg=r.s.TKP/nT;
  const row=(s,got,of,ok,txt)=>`<div class="kr"><span class="chip ${s}">${s}</span><span>${txt}</span><span class="tag ${ok?"ok":"no"}">${ok?"Sesuai target":"Perlu ditambal"}</span></div>`;
  const okTWK=c.TWK[0]/3>=13/30,okTIU=c.TIU[0]/4>=16/35,okTKP=tkAvg>=166/45;
+ const rt={TWK:(c.TWK[0]/3)/(13/30),TIU:(c.TIU[0]/4)/(16/35),TKP:tkAvg/(166/45)},wk=Object.keys(rt).sort((a,b)=>rt[a]-rt[b])[0];
  const tops=Object.entries(r.top).map(([k,v])=>{const [t,ref,s]=k.split("|");return {t,ref,s,p:v.got/v.max}}).sort((a,b)=>a.p-b.p).filter(t=>t.p<1).slice(0,3);
  const nx=(ready.find(n=>!(hist[n]||[]).length))||ready[0]||1;
  $("resIn").innerHTML=`<div class="top" style="margin-bottom:14px"><button class="btn gh" id="back1">‹ Beranda</button><span class="cd">Latihan Kilat · ${dayLbl(cur.day)}</span></div>
  <section class="card" style="margin-top:0"><span class="mut">Hasil latihan kilat</span><div class="total">${c.TWK[0]+c.TIU[0]}<small>/7 benar</small></div><p class="mut" style="margin:0 0 6px;font-size:14px">TWK + TIU · waktu ${fmtT(cur.used||0)} dari 10:00</p>
   ${row("TWK",0,0,okTWK,`Benar <b>${c.TWK[0]}</b>/3`)}${row("TIU",0,0,okTIU,`Benar <b>${c.TIU[0]}</b>/4`)}${row("TKP",0,0,okTKP,`Rata-rata <b>${tkAvg.toLocaleString("id-ID",{maximumFractionDigits:1})}</b>/5 per soal`)}
   <p class="mut" style="font-size:13px;margin:10px 0 0">"Sesuai target" artinya setara ambang batas umum (TWK 13 dari 30 benar, TIU 16 dari 35, TKP rata-rata ±3,7). Tapi 10 soal terlalu sedikit untuk menebak skor SKD-mu, anggap ini pemanasan.</p></section>
- <div class="card" style="border-color:var(--or)"><h3>Siap simulasi penuh?</h3><p style="margin:2px 0 12px">Tryout #${nx}: 110 soal, 100 menit, persis format SKD. Ada nilai per subtes, pembahasan, dan peringkat antarpeserta.</p><div class="ract" style="margin-top:0"><button class="btn" id="kToFull">Mulai Tryout #${nx}</button><button class="btn gh" id="toRev">Pembahasan 10 soal</button></div></div>
+ <div class="card" style="border-color:var(--or)"><h3>Langkah berikutnya: tambal ${wk}</h3><p style="margin:2px 0 12px">Dari 10 soal tadi, <span class="chip ${wk}">${wk}</span> yang paling jauh dari target. Latih 10 soal ${wk} saja dulu, sekitar 10 menit. Kalau sudah siap, lanjut simulasi penuh Tryout #${nx} (110 soal, 100 menit).</p><div class="ract" style="margin-top:0"><button class="btn" id="kToSub">Latih ${wk} 10 soal</button><button class="btn gh" id="kToFull">Tryout #${nx} (110 soal)</button><button class="btn gh" id="toRev">Pembahasan 10 soal</button></div></div>
  ${tops.length?`<div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0 0 8px">${tops.map(t=>`<span class="chip ${t.s}">${t.s}</span> ${esc(t.t)} (ebook ${t.ref})`).join(" · ")}</p><a class="btn gh" href="${EBOOK}" target="_blank" rel="noopener">Lihat ebook SKD Tanpa Drama</a></div>`:""}
  <div class="ract"><button class="btn gh" id="kShare">Ajak teman latihan</button></div>
  <p class="note">Soal latihan kilat berganti tiap hari (WIB) dan tidak masuk peringkat. Skor ini dari soal latihan @asn.motion, bukan prediksi resmi.</p>`;
  $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("kShare").onclick=shareTryout;
- $("kToFull").onclick=()=>{hit("web_kilat_ke_tryout");openPrep(nx)};
+ $("kToFull").onclick=()=>{hit("web_kilat_ke_tryout");openPrep(nx)};$("kToSub").onclick=()=>{hit("web_kilat_ke_sub");subSel={s:wk,n:10};startSub()};
  show("result");if(fresh)toast("Latihan kilat selesai. Cek pembahasannya, yuk.")}
 // ---------- latihan per subtes (acak dari semua paket; tidak masuk peringkat)
 const SUBN={TWK:30,TIU:35,TKP:45},subDur=n=>Math.ceil(100*n/110)*60000;
@@ -433,7 +434,7 @@ function renderResult(fresh){const r=score(P,cur.ans),jl=jalur(r.s),nick=store.g
   <div class="meter" aria-label="Skor ${s}"><i style="width:${pct}%;background:var(--${s.toLowerCase()})"></i><s style="left:${th}%"></s></div>
   <small>Ambang ${PG[s]}${ok?"":` · kurang ${PG[s]-r.s[s]} poin`} · ${s==="TKP"?`${c[0]} dijawab, ${c[2]} kosong`:`benar ${c[0]}, salah ${c[1]}, kosong ${c[2]}`}</small></div>`};
  const tops=Object.entries(r.top).map(([k,v])=>{const [t,ref,s]=k.split("|");return {t,ref,s,...v,p:v.got/v.max}}).sort((a,b)=>a.p-b.p);
- const weak=tops.slice(0,3);
+ const weak=tops.slice(0,3),wk3=["TWK","TIU","TKP"].sort((a,b)=>r.s[a]/PG[a]-r.s[b]/PG[b])[0];
  $("resIn").innerHTML=`<div class="top" style="margin-bottom:14px"><button class="btn gh" id="back1">‹ Beranda</button><span class="cd">Tryout #${cur.n}${cur.mode==="lat"?" · latihan":""}</span></div>
  <section class="rh"><div><span class="mut">${nick?esc(nick)+", skor":"Skor"} SKD-mu</span><div class="total">${r.tot}<small>/550</small></div>
   <span class="status ${r.pass?"ok":"no"}">${r.pass?"Lolos ambang batas umum 🎉":"Belum lolos ambang batas"}</span>
@@ -442,12 +443,14 @@ function renderResult(fresh){const r=score(P,cur.ans),jl=jalur(r.s),nick=store.g
  <div id="rankBox"></div>
  <div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0">Urut dari yang paling rendah. Pelajari subbab ebook yang disebut, lalu ulangi paketnya.</p>
   <table><thead><tr><th>Topik</th><th>Subtes</th><th>Ebook</th><th class="n">Capaian</th></tr></thead><tbody>${tops.map(t=>`<tr><td>${esc(t.t)}</td><td><span class="chip ${t.s}">${t.s}</span></td><td>${t.ref}</td><td class="n"><span class="acc" style="width:${Math.round(t.p*60)}px"></span>${Math.round(t.p*100)}%</td></tr>`).join("")}</tbody></table></div>
+ <div class="card" style="border-color:var(--or)"><h3>Tambal ${wk3}, mulai dari sini</h3><p style="margin:2px 0 12px">Subtes yang paling jauh dari ambang batasnya: <span class="chip ${wk3}">${wk3}</span>. Topik terlemahmu (${weak.map(w=>esc(w.t)).join(", ")}) dibahas di <b>Ebook SKD Tanpa Drama</b> subbab ${[...new Set(weak.map(w=>w.ref))].join(", ")}.</p>
+  <div class="ract" style="margin-top:0"><a class="btn" id="rEbook" href="${EBOOK}" target="_blank" rel="noopener">Lihat Ebook SKD Tanpa Drama</a><button class="btn gh" id="rSub">Latih ${wk3} 10 soal (gratis)</button></div></div>
  <div class="card"><div class="jal"><div class="big">${jl.j}</div><div><h3>Jalur belajarmu: ${jl.name}</h3><p style="margin:2px 0 0">${jl.why} Planner SKD 4 Jalur menyusun jadwal 8 minggu sesuai jalur ini, dengan sesi utama 3× seminggu untuk subtes terlemahmu.</p></div></div>
-  <div class="ract"><a class="btn" href="${PLANNER}" target="_blank" rel="noopener">Lihat Planner 4 Jalur</a><a class="btn gh" href="${EBOOK}" target="_blank" rel="noopener">Ebook: ${weak.map(w=>w.ref).join(", ")}</a></div></div>
+  <div class="ract"><a class="btn gh" href="${PLANNER}" target="_blank" rel="noopener">Lihat Planner 4 Jalur</a><a class="btn gh" id="rBundle" href="${BUNDLE}" target="_blank" rel="noopener">Bundle ebook + planner + wallpaper · Rp59.000</a></div></div>
  <div id="mailBox"></div>
  <div class="ract"><button class="btn dk" id="toRev">Lihat pembahasan 110 soal</button><button class="btn gh" id="again">Ulangi paket ini</button>${ready.includes(cur.n+1)?`<button class="btn gh" id="nextPk">Lanjut Tryout #${cur.n+1}</button>`:""}</div>
  <p class="note">Skor ini dari soal latihan @asn.motion, bukan prediksi resmi. Gunakan untuk melihat pola kekuatan dan kelemahanmu.</p>`;
- $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("again").onclick=()=>openPrep(cur.n);if($("nextPk"))$("nextPk").onclick=()=>openPrep(cur.n+1);
+ $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("again").onclick=()=>openPrep(cur.n);$("rSub").onclick=()=>{hit("web_hasil_ke_sub");subSel={s:wk3,n:10};startSub()};$("rEbook").addEventListener("click",()=>hit("web_hasil_ke_ebook"));$("rBundle").addEventListener("click",()=>hit("web_hasil_ke_bundle"));if($("nextPk"))$("nextPk").onclick=()=>openPrep(cur.n+1);
  show("result");if(fresh)toast(r.pass?"Selamat! Kamu lolos ambang batas di paket ini.":"Tryout selesai. Yuk cek pembahasannya.");
  loadRank(r.tot);renderMail()}
 async function loadRank(tot){
