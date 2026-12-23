@@ -50,6 +50,11 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .amb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.amb b{display:block;font-size:22px;line-height:1.1;font-weight:800}.amb small{font-size:11.5px;color:var(--muted)}
 .amb .TWK b{color:var(--twk)}.amb .TIU b{color:var(--tiu)}.amb .TKP b{color:var(--tkp)}.hprog .pg{margin:10px 0 0;font-size:12px}
 .pk.next{border-color:var(--or)}
+.hr{border-color:var(--or)!important;box-shadow:0 5px 0 var(--ors)!important}.hr h3{font-size:22px;margin:6px 0 2px;line-height:1.2}.hr .t0{font-size:14px;margin:0 0 6px;color:var(--muted)}
+.hrp{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin:10px 0 4px}.hrp span{flex:1;height:9px;background:var(--line);border-radius:9px;overflow:hidden}.hrp i{display:block;height:100%;background:var(--grn);transition:width .25s}
+.ht{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);cursor:pointer;align-items:start}.ht input{width:28px;height:28px;margin:0;accent-color:var(--grn)}.ht b{display:block;line-height:1.35}.ht small{font-size:13px;color:var(--muted)}.ht.ok b{text-decoration:line-through;opacity:.6}
+.hr .lat{margin:12px 0 4px;width:100%}.hl{margin-top:16px;background:var(--card2);border-radius:18px;padding:16px}.hl>b{font-size:17px;line-height:1.3;display:block}.hl ul{list-style:none;padding:0;margin:10px 0 12px;font-size:14px}.hl li{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.hl li b{color:var(--muted);font-size:13px;padding-top:1px}
+.hl .btn{width:100%;text-align:center}.hl .alt{display:block;text-align:center;font-weight:700;font-size:14px;padding:12px 0 2px}.hl p{font-size:13px;color:var(--muted);margin:8px 0 0}
 .sv{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.sv b{display:block;margin-bottom:9px}.sv div{display:flex;flex-wrap:wrap;gap:8px}.sv button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}.sv button:hover{border-color:var(--or)}.sv p{margin:0}
 .xstrip{margin-top:20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:3px solid var(--or);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--ors)}
 .xs-l{flex:1 1 420px;min-width:0}.xs-l h3{margin:8px 0 10px;font-size:20px;line-height:1.25;font-weight:800}
@@ -122,6 +127,7 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
   </div>
  </section>
  <div id="resume" hidden></div>
+ <div class="pk hr" id="hariBox" style="display:block;margin-top:16px" hidden></div>
  <div id="kilatBox"></div>
  <div id="subBox"></div>
  <h2 class="sec" id="paket">10 paket tryout penuh</h2><p class="mut" style="margin:0">110 soal · 100 menit, sama seperti SKD. Percobaan pertama mode Simulasi masuk peringkat peserta.</p>
@@ -327,6 +333,24 @@ function score(pkg,ans){const s={TWK:0,TIU:0,TKP:0},c={TWK:[0,0,0],TIU:[0,0,0],T
   if(q.sub==="TKP"){top[t].max+=5;if(a!=null){s.TKP+=q.w[a];top[t].got+=q.w[a];c.TKP[0]++}else c.TKP[2]++}
   else{top[t].max+=5;if(a==null)c[q.sub][2]++;else if(a===q.key){s[q.sub]+=5;top[t].got+=5;c[q.sub][0]++}else c[q.sub][1]++}});
  const tot=s.TWK+s.TIU+s.TKP,pass=s.TWK>=PG.TWK&&s.TIU>=PG.TIU&&s.TKP>=PG.TKP;return {s,c,tot,pass,top}}
+// ---------- rencana Hari 1 gratis (Planner SKD 30 Hari), centang disimpan di browser
+const HARI={"A":{"n":"Fokus TIU","d":[[["TIU","Berhitung cepat: persen, pecahan, kali 11","4.5"],["TWK","Pancasila: sejarah, rumusan, Proklamasi","3.1–3.2"]],[["TIU","Deret angka","4.6"],["TKP","Enam aspek + ciri jawaban nilai 5","5.1–5.2"]],[["TIU","Silogisme & ingkaran","4.2"],["TIU","Soal cerita 1: senilai, pekerja, umur, rata-rata","4.8"]],[["TWK","Garuda, sila, nilai Pancasila + UUD 1945","3.3–3.5"],["TIU","Serial & analogi gambar","4.9"]],[["TKP","Pelayanan publik & jejaring kerja","5.4"],["TIU","Latihan campuran 20 soal: topik Hari 1–5, 45 dtk/soal",""]]]},"B":{"n":"Fokus TWK","d":[[["TWK","Sejarah Pancasila & rumusan 3 tokoh","3.1–3.2"],["TIU","Berhitung cepat & deret angka","4.5–4.6"]],[["TWK","Detik-detik Proklamasi & sidang PPKI","3.1"],["TKP","Enam aspek + ciri jawaban nilai 5","5.1–5.2"]],[["TWK","Garuda, sila, & nilai Pancasila","3.3–3.4"],["TWK","UUD 1945: pembukaan & pasal penting","3.5"]],[["TIU","Silogisme, ingkaran, penalaran induktif","4.2–4.3"],["TWK","Lembaga negara & perjalanan konstitusi","3.5"]],[["TKP","Pelayanan publik & jejaring kerja","5.4"],["TWK","Ulang Hari 1–5: gambar ulang semua mind map dari ingatan",""]]]},"C":{"n":"Fokus TKP","d":[[["TKP","Enam aspek TKP & skala nilai 1–5","5.1"],["TWK","Pancasila: sejarah, rumusan, Proklamasi","3.1–3.2"]],[["TKP","Lima ciri jawaban bernilai 5 (PSPKA)","5.2"],["TIU","Berhitung cepat & deret angka","4.5–4.6"]],[["TKP","Latihan 20 soal: tulis alasan kenapa pilihanmu bernilai 5","5.2"],["TKP","Aspek pelayanan publik","5.4"]],[["TWK","Garuda, sila, nilai Pancasila + UUD 1945","3.3–3.5"],["TKP","Aspek jejaring kerja","5.4"]],[["TIU","Silogisme, ingkaran, penalaran induktif","4.2–4.3"],["TKP","Aspek sosial budaya","5.4"]]]},"D":{"n":"Seimbang","d":[[["TIU","Berhitung cepat: persen, pecahan, kali 11","4.5"],["TWK","Sejarah Pancasila, rumusan 3 tokoh, Proklamasi","3.1–3.2"]],[["TKP","Enam aspek + ciri jawaban nilai 5","5.1–5.2"],["TIU","Deret angka","4.6"]],[["TWK","Garuda, sila, & nilai Pancasila","3.3–3.4"],["TIU","Silogisme & ingkaran","4.2"]],[["TWK","UUD 1945: pembukaan & pasal penting","3.5"],["TKP","Pelayanan publik & jejaring kerja","5.4"]],[["TIU","Soal cerita 1: senilai, pekerja, umur, rata-rata","4.8"],["TWK","Lembaga negara & perjalanan konstitusi","3.5"]]]}};
+const SJ={TIU:"A",TWK:"B",TKP:"C"};
+function setHari(j,src){const o=store.get("to-hari",null);if(!o||o.j!==j)store.set("to-hari",{j,src,c:[0,0,0]});else{o.src=src;store.set("to-hari",o)}}
+function hariHTML(){const o=store.get("to-hari",null);if(!o)return"";const J=HARI[o.j],d=J.d,n=o.c.filter(Boolean).length;
+ const t=(i,b,sm)=>`<label class="ht ${o.c[i]?"ok":""}"><input type="checkbox" data-hc="${i}" ${o.c[i]?"checked":""}><span>${b}<small>${sm}</small></span></label>`;
+ const m=i=>t(i,`<b><span class="chip ${d[0][i][0]}">${d[0][i][0]}</span> ${esc(d[0][i][1])}</b>`,`30 menit · dibahas di ebook ${d[0][i][2]}`);
+ return `<span class="tag go">Gratis · Jalur ${o.j} ${J.n}</span><h3>Hari ini belajar apa?</h3><p class="t0">${o.src==="kilat"?"Dipilih dari 10 soal tadi. Ini petunjuk awal, tryout penuh lebih akurat.":"Dipilih dari skor tryout-mu."} Total ±75 menit, boleh dicicil.</p>
+ <div class="hrp"><span><i style="width:${n/3*100}%"></i></span>${n===3?"Hari 1 beres 🎉":n+"/3 selesai"}</div>
+ ${m(0)}${m(1)}${t(2,"<b>Tutup catatan, tulis ulang inti 2 topik tadi</b>","15 menit · yang lupa, itu yang diulang besok")}
+ <button class="btn gh lat" data-hl="${d[0][0][0]}">Latih 10 soal ${d[0][0][0]} (gratis)</button>
+ <div class="hl"><b>${n===3?"Hari 1 beres. Besok belajar apa?":"Besok belajar apa? Sudah ada urutannya."}</b><ul>${[1,2].map(i=>`<li><b>Hari ${i+1}</b><span>${d[i].map(x=>esc(x[1])).join("<br>")}</span></li>`).join("")}<li><b>Hari 4–30</b><span>🔒 Sisa materi, 4 tryout, tambal yang salah, sampai H-1</span></li></ul>
+ <a class="btn" data-hb="bundle" href="${BUNDLE}" target="_blank" rel="noopener">Lanjut ke Hari 2 · Rp59.000</a><p style="text-align:center">Isi Bundle: planner kasih tahu topiknya, ebook jelasin dari nol.</p><a class="alt" data-hb="planner" href="${PLANNER}" target="_blank" rel="noopener">Planner saja Rp15.000</a>
+ <p>Sudah punya jadwal dan skormu aman di tiga subtes? Kamu nggak perlu beli. Tryout gratisnya cukup.</p></div>`}
+function bindHari(){document.querySelectorAll(".hr").forEach(el=>{el.innerHTML=hariHTML();el.hidden=!el.innerHTML;
+ el.querySelectorAll("[data-hc]").forEach(x=>x.onchange=()=>{const o=store.get("to-hari",null);o.c[+x.dataset.hc]=x.checked?1:0;store.set("to-hari",o);if(x.checked){hit("web_hari1_centang"+(+x.dataset.hc+1));if(o.c.every(Boolean))hit("web_hari1_beres")}bindHari()});
+ el.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>{hit("web_hari1_latih");subSel={s:b.dataset.hl,n:10};startSub()});
+ el.querySelectorAll("[data-hb]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_ke_"+a.dataset.hb)))})}
 // ---------- latihan kilat (10 soal, 10 menit, soal ganti tiap hari; tidak masuk peringkat)
 const KDUR=10*60*1000;
 const wibDay=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
@@ -354,10 +378,12 @@ function renderKilat(fresh){const r=score(P,cur.ans),c=r.c,nT=P.items.filter(q=>
  <section class="card" style="margin-top:0"><span class="mut">Hasil latihan kilat</span><div class="total">${c.TWK[0]+c.TIU[0]}<small>/7 benar</small></div><p class="mut" style="margin:0 0 6px;font-size:14px">TWK + TIU · waktu ${fmtT(cur.used||0)} dari 10:00</p>
   ${row("TWK",0,0,okTWK,`Benar <b>${c.TWK[0]}</b>/3`)}${row("TIU",0,0,okTIU,`Benar <b>${c.TIU[0]}</b>/4`)}${row("TKP",0,0,okTKP,`Rata-rata <b>${tkAvg.toLocaleString("id-ID",{maximumFractionDigits:1})}</b>/5 per soal`)}
   <p class="mut" style="font-size:13px;margin:10px 0 0">"Sesuai target" artinya setara ambang batas umum (TWK 13 dari 30 benar, TIU 16 dari 35, TKP rata-rata ±3,7). Tapi 10 soal terlalu sedikit untuk menebak skor SKD-mu, anggap ini pemanasan.</p></section>
- <div class="card" style="border-color:var(--or)"><h3>Langkah berikutnya: tambal ${wk}</h3><p style="margin:2px 0 12px">Dari 10 soal tadi, <span class="chip ${wk}">${wk}</span> yang paling jauh dari target. Latih 10 soal ${wk} saja dulu, sekitar 10 menit. Kalau sudah siap, lanjut simulasi penuh Tryout #${nx} (110 soal, 100 menit).</p><div class="ract" style="margin-top:0"><button class="btn" id="kToSub">Latih ${wk} 10 soal</button><button class="btn gh" id="kToFull">Tryout #${nx} (110 soal)</button><button class="btn gh" id="toRev">Pembahasan 10 soal</button></div></div>
- ${tops.length?`<div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0 0 8px">${tops.map(t=>`<span class="chip ${t.s}">${t.s}</span> ${esc(t.t)} (ebook ${t.ref})`).join(" · ")}</p><a class="btn gh" href="${EBOOK}" target="_blank" rel="noopener">Lihat ebook SKD Tanpa Drama</a></div>`:""}
+ <div class="card hr"></div>
+ <div class="card"><h3>Mau latihan lagi?</h3><p style="margin:2px 0 12px">Dari 10 soal tadi, <span class="chip ${wk}">${wk}</span> yang paling jauh dari target. Latih 10 soal ${wk} saja dulu, sekitar 10 menit. Kalau sudah siap, lanjut simulasi penuh Tryout #${nx} (110 soal, 100 menit).</p><div class="ract" style="margin-top:0"><button class="btn gh" id="kToSub">Latih ${wk} 10 soal</button><button class="btn gh" id="kToFull">Tryout #${nx} (110 soal)</button><button class="btn gh" id="toRev">Pembahasan 10 soal</button></div></div>
+ ${tops.length?`<div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0 0 8px">${tops.map(t=>`<span class="chip ${t.s}">${t.s}</span> ${esc(t.t)} (ebook ${t.ref})`).join(" · ")}</p></div>`:""}
  <div class="ract"><button class="btn gh" id="kShare">Ajak teman latihan</button></div>
  <p class="note">Soal latihan kilat berganti tiap hari (WIB) dan tidak masuk peringkat. Skor ini dari soal latihan @asn.motion, bukan prediksi resmi.</p>`;
+ setHari(SJ[wk],"kilat");bindHari();if(fresh)hit("web_hari1_lihat");
  $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("kShare").onclick=shareTryout;
  $("kToFull").onclick=()=>{hit("web_kilat_ke_tryout");openPrep(nx)};$("kToSub").onclick=()=>{hit("web_kilat_ke_sub");subSel={s:wk,n:10};startSub()};
  show("result");if(fresh)toast("Latihan kilat selesai. Cek pembahasannya, yuk.")}
@@ -420,7 +446,7 @@ async function renderHome(){
   <div class="row">${ok?`<button class="btn${hs.length?" gh":""}" data-start="${n}">${hs.length?"Ulangi":(n===nextN&&doneN?"Lanjut ke sini":"Mulai")}</button>${last?`<button class="btn gh" data-res="${n}">Hasil terakhir</button>`:""}`:`<span class="mut" style="font-size:13px">Paket sedang disiapkan.</span>`}</div></article>`}
  $("pkgs").innerHTML=h;
  $("kilatBox").innerHTML=kilatCard();$("kilGo").onclick=startKilat;$("kilatBox").hidden=!store.get("to-kilat",{})[wibDay()];bindSub();
- survei();$("heroKilat").onclick=()=>{hit("web_hero_kilat");startKilat()};
+ bindHari();survei();$("heroKilat").onclick=()=>{hit("web_hero_kilat");startKilat()};
  document.querySelectorAll(".jalur a").forEach(a=>a.onclick=e=>{e.preventDefault();hit("web_jalur_"+a.dataset.j.replace("Box",""));const t=$(a.dataset.j);if(t.hidden){startKilat();return}t.scrollIntoView({behavior:"smooth",block:"start"})});
  if(location.hash==="#subtes")setTimeout(()=>$("subBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
  if(location.hash==="#kilat")setTimeout(()=>$("kilatBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
@@ -502,12 +528,11 @@ function renderResult(fresh){const r=score(P,cur.ans),jl=jalur(r.s),nick=store.g
   <table><thead><tr><th>Topik</th><th>Subtes</th><th>Ebook</th><th class="n">Capaian</th></tr></thead><tbody>${tops.map(t=>`<tr><td>${esc(t.t)}</td><td><span class="chip ${t.s}">${t.s}</span></td><td>${t.ref}</td><td class="n"><span class="acc" style="width:${Math.round(t.p*60)}px"></span>${Math.round(t.p*100)}%</td></tr>`).join("")}</tbody></table></div>
  <div class="card" style="border-color:var(--or)"><h3>Tambal ${wk3}, mulai dari sini</h3><p style="margin:2px 0 12px">Subtes yang paling jauh dari ambang batasnya: <span class="chip ${wk3}">${wk3}</span>. Topik terlemahmu (${weak.map(w=>esc(w.t)).join(", ")}) dibahas di <b>Ebook SKD Tanpa Drama</b> subbab ${[...new Set(weak.map(w=>w.ref))].join(", ")}.</p>
   <div class="ract" style="margin-top:0"><a class="btn" id="rEbook" href="${EBOOK}" target="_blank" rel="noopener">Lihat Ebook SKD Tanpa Drama</a><button class="btn gh" id="rSub">Latih ${wk3} 10 soal (gratis)</button></div></div>
- <div class="card"><div class="jal"><div class="big">${jl.j}</div><div><h3>Jalur belajarmu: ${jl.name}</h3><p style="margin:2px 0 0">${jl.why} Planner SKD 4 Jalur menyusun jadwal 8 minggu sesuai jalur ini, dengan sesi utama 3× seminggu untuk subtes terlemahmu.</p></div></div>
-  <div class="ract"><a class="btn gh" href="${PLANNER}" target="_blank" rel="noopener">Lihat Planner 4 Jalur</a><a class="btn gh" id="rBundle" href="${BUNDLE}" target="_blank" rel="noopener">Bundle ebook + planner + wallpaper · Rp59.000</a></div></div>
+ <div class="card hr"></div>
  <div id="mailBox"></div>
  <div class="ract"><button class="btn dk" id="toRev">Lihat pembahasan 110 soal</button><button class="btn gh" id="again">Ulangi paket ini</button>${ready.includes(cur.n+1)?`<button class="btn gh" id="nextPk">Lanjut Tryout #${cur.n+1}</button>`:""}</div>
  <p class="note">Skor ini dari soal latihan @asn.motion, bukan prediksi resmi. Gunakan untuk melihat pola kekuatan dan kelemahanmu.</p>`;
- $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("again").onclick=()=>openPrep(cur.n);$("rSub").onclick=()=>{hit("web_hasil_ke_sub");subSel={s:wk3,n:10};startSub()};$("rEbook").addEventListener("click",()=>hit("web_hasil_ke_ebook"));$("rBundle").addEventListener("click",()=>hit("web_hasil_ke_bundle"));if($("nextPk"))$("nextPk").onclick=()=>openPrep(cur.n+1);
+ $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("again").onclick=()=>openPrep(cur.n);$("rSub").onclick=()=>{hit("web_hasil_ke_sub");subSel={s:wk3,n:10};startSub()};$("rEbook").addEventListener("click",()=>hit("web_hasil_ke_ebook"));setHari(jl.j,"tryout");bindHari();if(fresh)hit("web_hari1_lihat");if($("nextPk"))$("nextPk").onclick=()=>openPrep(cur.n+1);
  show("result");if(fresh)toast(r.pass?"Selamat! Kamu lolos ambang batas di paket ini.":"Tryout selesai. Yuk cek pembahasannya.");
  loadRank(r.tot);renderMail()}
 async function loadRank(tot){
