@@ -50,8 +50,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .amb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.amb b{display:block;font-size:22px;line-height:1.1;font-weight:800}.amb small{font-size:11.5px;color:var(--muted)}
 .amb .TWK b{color:var(--twk)}.amb .TIU b{color:var(--tiu)}.amb .TKP b{color:var(--tkp)}.hprog .pg{margin:10px 0 0;font-size:12px}
 .pk.next{border-color:var(--or)}
-.xstrip{margin-top:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:2px dashed var(--or);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.45}
-.xstrip s{color:var(--muted);font-size:12.5px}.xstrip a{font-weight:800;white-space:nowrap;color:var(--ink);padding:8px 0}
+.xstrip{margin-top:20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:3px solid var(--or);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--ors)}
+.xs-l{flex:1 1 420px;min-width:0}.xs-l h3{margin:8px 0 10px;font-size:20px;line-height:1.25;font-weight:800}
+.xs-bd{display:inline-block;background:#C8442B;color:#fff;font-weight:800;font-size:11px;letter-spacing:1.2px;border-radius:8px;padding:3px 9px}
+.xs-c{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.xs-c li{background:var(--card2);border-radius:10px;padding:5px 10px;font-size:13.5px;font-weight:700}
+.xs-n{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.xs-r{flex:0 1 220px;display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:center}.xs-r s{color:var(--muted);font-size:14px}.xs-r b{font-size:30px;line-height:1;font-weight:800}
+.xs-r .btn{justify-content:center;margin-top:6px;text-decoration:none}.xs-e{font-size:13px;color:var(--muted);font-weight:600;padding:6px 0}
+@media(max-width:560px){.xs-r{flex-basis:100%}}
 .rk-nick{display:flex;gap:8px;margin-top:10px}.rk-nick input{font:inherit;font-size:15px;flex:1;min-width:0;border:3px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:#2E2116}
 h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
@@ -119,7 +125,10 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
  <div id="subBox"></div>
  <h2 class="sec" id="paket">10 paket tryout penuh</h2><p class="mut" style="margin:0">110 soal · 100 menit, sama seperti SKD. Percobaan pertama mode Simulasi masuk peringkat peserta.</p>
  <div class="grid" id="pkgs"></div>
- <div class="xstrip"><span>🎁 <b>Bundle SKD</b>: ebook + planner + wallpaper + cheatsheet · <b>Rp59.000</b> <s>Rp74.000</s></span><a id="hBundle" href="https://lynk.id/asnmotion/27ey11exnnvv" target="_blank" rel="noopener">Lihat →</a></div>
+ <div class="xstrip"><div class="xs-l"><span class="xs-bd">PALING HEMAT</span><h3 id="xsH">Skor belum aman? Tambal pakai Bundle SKD</h3>
+ <ul class="xs-c"><li>📘 Ebook 73 hlm</li><li>🗓️ Planner 8 minggu</li><li>📱 28 wallpaper hafalan</li><li>🎁 Bonus cheatsheet</li></ul>
+ <p class="xs-n">Tiap pembahasan tryout menunjuk subbab ebook yang perlu kamu baca. File langsung ke email.</p></div>
+ <div class="xs-r"><s>Rp74.000</s><b>Rp59.000</b><a class="btn" id="hBundle" href="https://lynk.id/asnmotion/27ey11exnnvv" target="_blank" rel="noopener">Ambil Bundle →</a><a class="xs-e" href="https://lynk.id/asnmotion/qkm74wx2w51j" target="_blank" rel="noopener">Ebook saja Rp49.000</a></div></div>
  <p class="note">Soal ditulis ulang oleh @asn.motion mengikuti kisi-kisi SKD 2026 (KepmenPANRB 674/2026). Ini soal latihan, bukan soal asli BKN, dan skor tryout tidak menjamin hasil SKD.</p>
 </main>
 
@@ -390,7 +399,9 @@ async function renderHome(){
   $("resume").innerHTML=`<div class="card" style="border-color:var(--or)"><h3>Tryout #${run.n} belum selesai</h3><p class="mut" style="margin:4px 0 10px">${Object.keys(run.ans).length} soal sudah dijawab${left!=null?` · sisa waktu ${fmtT(left)}`:" · mode latihan"}.</p><div class="ract" style="margin-top:0"><button class="btn" id="cont">Lanjutkan</button><button class="btn gh" id="drop">Hapus progres</button></div></div>`;
   $("cont").onclick=()=>startExam(run.n,run.mode,run);$("drop").onclick=()=>{store.del("to-run");renderHome()}}else $("resume").hidden=true;
  const doneN=ready.filter(n=>(hist[n]||[]).length).length,nextN=ready.find(n=>!(hist[n]||[]).length);
- $("progN").textContent=doneN+" dari "+TOTAL_PKG+" paket";$("progBar").style.width=Math.round(doneN/TOTAL_PKG*100)+"%";
+ $("progN").textContent=doneN+" dari "+TOTAL_PKG+" paket";
+ {let lastA=null;for(const k in hist)for(const x of hist[k])if(x.s&&(!lastA||x.at>lastA.at))lastA=x;
+  if(lastA){const PGm={TWK:65,TIU:80,TKP:166},wk=["TWK","TIU","TKP"].sort((a,b)=>lastA.s[a]/PGm[a]-lastA.s[b]/PGm[b])[0];$("xsH").textContent="Skor "+wk+"-mu paling mepet. Tambal pakai Bundle SKD"}}$("progBar").style.width=Math.round(doneN/TOTAL_PKG*100)+"%";
  let h="";for(let n=1;n<=TOTAL_PKG;n++){const ok=ready.includes(n),hs=hist[n]||[],best=hs.length?Math.max(...hs.map(x=>x.tot)):null,last=hs[hs.length-1];
   h+=`<article class="pk${ok?"":" soon"}${n===nextN&&doneN?" next":""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>Tryout #${n}</h3>${ok?(last?`<span class="tag ${last.pass?"ok":"no"}">${last.pass?"Lolos ambang":"Belum lolos"}</span>`:``):`<span class="tag">Segera</span>`}</div>
   <div class="meta">110 soal · 100 menit${hs.length?` · dikerjakan ${hs.length}×`:""}</div>
