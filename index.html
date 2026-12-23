@@ -50,6 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .amb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.amb b{display:block;font-size:22px;line-height:1.1;font-weight:800}.amb small{font-size:11.5px;color:var(--muted)}
 .amb .TWK b{color:var(--twk)}.amb .TIU b{color:var(--tiu)}.amb .TKP b{color:var(--tkp)}.hprog .pg{margin:10px 0 0;font-size:12px}
 .pk.next{border-color:var(--or)}
+.sv{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.sv b{display:block;margin-bottom:9px}.sv div{display:flex;flex-wrap:wrap;gap:8px}.sv button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}.sv button:hover{border-color:var(--or)}.sv p{margin:0}
 .xstrip{margin-top:20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:3px solid var(--or);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--ors)}
 .xs-l{flex:1 1 420px;min-width:0}.xs-l h3{margin:8px 0 10px;font-size:20px;line-height:1.25;font-weight:800}
 .xs-bd{display:inline-block;background:#C8442B;color:#fff;font-weight:800;font-size:11px;letter-spacing:1.2px;border-radius:8px;padding:3px 9px}
@@ -129,6 +130,7 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
  <ul class="xs-c"><li>📘 Ebook 73 hlm</li><li>🗓️ Planner 8 minggu</li><li>📱 28 wallpaper hafalan</li><li>🎁 Bonus cheatsheet</li></ul>
  <p class="xs-n">Tiap pembahasan tryout menunjuk subbab ebook yang perlu kamu baca. File langsung ke email.</p></div>
  <div class="xs-r"><s>Rp74.000</s><b>Rp59.000</b><a class="btn" id="hBundle" href="https://lynk.id/asnmotion/27ey11exnnvv" target="_blank" rel="noopener">Ambil Bundle →</a><a class="xs-e" href="https://lynk.id/asnmotion/qkm74wx2w51j" target="_blank" rel="noopener">Ebook saja Rp49.000</a></div></div>
+ <div class="sv" id="sv" hidden></div>
  <p class="note">Soal ditulis ulang oleh @asn.motion mengikuti kisi-kisi SKD 2026 (KepmenPANRB 674/2026). Ini soal latihan, bukan soal asli BKN, dan skor tryout tidak menjamin hasil SKD.</p>
 </main>
 
@@ -269,6 +271,15 @@ async function api(path,body){
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);r=await fetch(base+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});clearTimeout(tm)}catch(e){continue}
   const j=await r.json().catch(()=>({}));if(r.ok)return j;const err=new Error(j.error||"Gagal menghubungi server.");err.status=r.status;throw err}
  throw new Error("Server tidak terjangkau. Cek koneksi internetmu.")}
+/* survei singkat: cuma hitungan per jawaban lewat /api/hit, sekali per browser */
+function survei(){const el=$("sv");if(!el||store.get("to-sv",0))return;
+ const R=[["harga","Harganya"],["isi","Belum yakin isinya cocok"],["punya","Sudah punya materi lain"],["gratis","Mau pakai yang gratis dulu"],["waktu","Takut nggak sempat belajar"]];
+ const ask=(q,o,pre)=>{el.innerHTML="<b>"+q+"</b><div>"+o.map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+"</button>").join("")+"</div>";
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;hit(pre+k);
+   if(k==="sudahbeli"){store.set("to-sv",1);ask("Makasih! Apa yang sempat bikin kamu ragu sebelum beli?",[...R.filter(x=>x[0]!=="gratis"),["takutipu","Takut ketipu"],["nggakragu","Nggak ragu"]],"web_sv_beli_");return}
+   store.set("to-sv",1);el.innerHTML="<p>Makasih, jawabanmu kepakai buat memperbaiki produknya 🙏</p>"})};
+ ask("Belum ambil Bundle? Apa yang bikin ragu?",[...R,["sudahbeli","Aku sudah beli"]],"web_sv_");el.hidden=false;
+ if("IntersectionObserver" in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();hit("web_sv_lihat")}},{threshold:.6});io.observe(el)}}
 const hit=k=>{if(!TO_API)return;try{fetch(TO_API+"/api/hit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({k}),keepalive:true}).catch(()=>{})}catch(e){}};
 let user=store.get("to-user",null);
 async function ensureUser(){
@@ -409,7 +420,7 @@ async function renderHome(){
   <div class="row">${ok?`<button class="btn${hs.length?" gh":""}" data-start="${n}">${hs.length?"Ulangi":(n===nextN&&doneN?"Lanjut ke sini":"Mulai")}</button>${last?`<button class="btn gh" data-res="${n}">Hasil terakhir</button>`:""}`:`<span class="mut" style="font-size:13px">Paket sedang disiapkan.</span>`}</div></article>`}
  $("pkgs").innerHTML=h;
  $("kilatBox").innerHTML=kilatCard();$("kilGo").onclick=startKilat;$("kilatBox").hidden=!store.get("to-kilat",{})[wibDay()];bindSub();
- $("heroKilat").onclick=()=>{hit("web_hero_kilat");startKilat()};
+ survei();$("heroKilat").onclick=()=>{hit("web_hero_kilat");startKilat()};
  document.querySelectorAll(".jalur a").forEach(a=>a.onclick=e=>{e.preventDefault();hit("web_jalur_"+a.dataset.j.replace("Box",""));const t=$(a.dataset.j);if(t.hidden){startKilat();return}t.scrollIntoView({behavior:"smooth",block:"start"})});
  if(location.hash==="#subtes")setTimeout(()=>$("subBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
  if(location.hash==="#kilat")setTimeout(()=>$("kilatBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
