@@ -339,7 +339,7 @@ const HARI={"A":{"n":"Fokus TIU","d":[[["TIU","Berhitung cepat: persen, pecahan,
 const SJ={TIU:"A",TWK:"B",TKP:"C"};
 function setHari(j,src){const o=store.get("to-hari",null);if(!o||o.j!==j)store.set("to-hari",{j,src,c:[0,0,0]});else{o.src=src;store.set("to-hari",o)}}
 function hariHTML(){const o=store.get("to-hari",null);if(!o)return"";const J=HARI[o.j],d=J.d,n=o.c.filter(Boolean).length,sb={A:"TIU",B:"TWK",C:"TKP"}[o.j];
- if(n<3)return `<span class="tag go">±20 menit</span><h3>${sb?o.src==="sub"?`Biar ${sb}-mu makin kuat`:`Yang perlu ditambal dulu: ${sb}`:"Tiga subtesmu cukup seimbang"}</h3><p class="t0">${o.src==="kilat"?"Ini petunjuk awal dari 10 soal tadi.":o.src==="sub"?"Lanjutan dari latihanmu barusan.":"Dipilih dari skor tryout-mu."} Hari 1-mu sudah kusiapkan, materinya langsung ada di dalam:</p>
+ if(n<3)return `<span class="tag go">±20 menit</span><h3>${n?"Lanjutkan Hari 1-mu":sb?o.src==="sub"?`Biar ${sb}-mu makin kuat`:`Yang perlu ditambal dulu: ${sb}`:"Tiga subtesmu cukup seimbang"}</h3><p class="t0">${n?n+" dari 3 langkah sudah selesai.":o.src==="kilat"?"Ini petunjuk awal dari 10 soal tadi.":o.src==="sub"?"Lanjutan dari latihanmu barusan.":"Dipilih dari skor tryout-mu."}${n?"":" Hari 1-mu sudah kusiapkan, materinya langsung ada di dalam:"}</p>
  <ol class="h1l">${d[0].map(x=>`<li><span class="chip ${x[0]}">${x[0]}</span> ${esc(x[1])}</li>`).join("")}<li>Ingat lagi tanpa catatan</li></ol>
  <a class="btn hgo" data-hm href="/belajar/">${n?"Lanjutkan Hari 1":"Mulai Hari 1"}</a>`;
  return `<span class="tag go">Hari 1 beres 🎉</span><h3>Besok belajar apa?</h3><div class="hl" style="margin-top:10px"><ul style="margin-top:0">${[1,2].map(i=>`<li><b>Hari ${i+1}</b><span>${d[i].map(x=>esc(x[1])).join("<br>")}</span></li>`).join("")}<li><b>Hari 4–30</b><span>🔒 Sisa materi, 4 tryout, tambal yang salah, sampai H-1</span></li></ul>
@@ -408,7 +408,7 @@ async function startSub(){const {s,n}=subSel;let pk;try{pk=await buildSub(s,n)}c
  $("exT").textContent="Latihan "+s+" · "+pk.items.length+" soal";$("timer").hidden=false;show("exam");renderQ();renderNums();startTimer()}
 function subRes(){const r=score(P,cur.ans),s=cur.sub,n=P.items.length,got=r.s[s],tgt=PG[s]*n/SUBN[s],pct=Math.round(got/tgt*100);return {r,s,n,got,tgt,pct}}
 function finishSub(){clearInterval(tick);cur.used=Math.min(cur.dur,Date.now()-cur.start);const x=subRes();
- const h=store.get("to-sub",{});h[x.s]={pct:x.pct,n:x.n,at:Date.now()};store.set("to-sub",h);hit("web_sub_selesai_"+x.s);if(!store.get("to-hari",null))setHari({TIU:"A",TWK:"B",TKP:"C"}[x.s],"sub");renderSub(true)}
+ const h=store.get("to-sub",{});h[x.s]={pct:x.pct,n:x.n,at:Date.now()};store.set("to-sub",h);hit("web_sub_selesai_"+x.s);{const o=store.get("to-hari",null);if(!o||!o.c.some(Boolean))setHari({TIU:"A",TWK:"B",TKP:"C"}[x.s],"sub")}renderSub(true)}
 function renderSub(fresh){const {r,s,n,got,tgt,pct}=subRes(),c=r.c[s],ok=got>=tgt,f1=v=>v.toLocaleString("id-ID",{maximumFractionDigits:1});
  const tops=Object.entries(r.top).map(([k,v])=>{const [t,ref,sb]=k.split("|");return {t,ref,s:sb,p:v.got/v.max}}).sort((a,b)=>a.p-b.p).filter(t=>t.p<1).slice(0,3);
  const nx=(ready.find(k=>!(hist[k]||[]).length))||ready[0]||1,oth=["TWK","TIU","TKP"].filter(k=>k!==s);
