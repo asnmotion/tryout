@@ -339,7 +339,7 @@ const HARI={"A":{"n":"Fokus TIU","d":[[["TIU","Berhitung cepat: persen, pecahan,
 const SJ={TIU:"A",TWK:"B",TKP:"C"};
 function setHari(j,src){const o=store.get("to-hari",null);if(!o||o.j!==j)store.set("to-hari",{j,src,c:[0,0,0]});else{o.src=src;store.set("to-hari",o)}}
 function hariHTML(){const o=store.get("to-hari",null);if(!o)return"";const J=HARI[o.j],d=J.d,n=o.c.filter(Boolean).length,sb={A:"TIU",B:"TWK",C:"TKP"}[o.j];
- if(n<3)return `<span class="tag go">±20 menit</span><h3>${sb?`Yang perlu ditambal dulu: ${sb}`:"Tiga subtesmu cukup seimbang"}</h3><p class="t0">${o.src==="kilat"?"Ini petunjuk awal dari 10 soal tadi.":"Dipilih dari skor tryout-mu."} Hari 1-mu sudah kusiapkan, materinya langsung ada di dalam:</p>
+ if(n<3)return `<span class="tag go">±20 menit</span><h3>${sb?o.src==="sub"?`Biar ${sb}-mu makin kuat`:`Yang perlu ditambal dulu: ${sb}`:"Tiga subtesmu cukup seimbang"}</h3><p class="t0">${o.src==="kilat"?"Ini petunjuk awal dari 10 soal tadi.":o.src==="sub"?"Lanjutan dari latihanmu barusan.":"Dipilih dari skor tryout-mu."} Hari 1-mu sudah kusiapkan, materinya langsung ada di dalam:</p>
  <ol class="h1l">${d[0].map(x=>`<li><span class="chip ${x[0]}">${x[0]}</span> ${esc(x[1])}</li>`).join("")}<li>Ingat lagi tanpa catatan</li></ol>
  <a class="btn hgo" data-hm href="/belajar/">${n?"Lanjutkan Hari 1":"Mulai Hari 1"}</a>`;
  return `<span class="tag go">Hari 1 beres 🎉</span><h3>Besok belajar apa?</h3><div class="hl" style="margin-top:10px"><ul style="margin-top:0">${[1,2].map(i=>`<li><b>Hari ${i+1}</b><span>${d[i].map(x=>esc(x[1])).join("<br>")}</span></li>`).join("")}<li><b>Hari 4–30</b><span>🔒 Sisa materi, 4 tryout, tambal yang salah, sampai H-1</span></li></ul>
@@ -408,7 +408,7 @@ async function startSub(){const {s,n}=subSel;let pk;try{pk=await buildSub(s,n)}c
  $("exT").textContent="Latihan "+s+" · "+pk.items.length+" soal";$("timer").hidden=false;show("exam");renderQ();renderNums();startTimer()}
 function subRes(){const r=score(P,cur.ans),s=cur.sub,n=P.items.length,got=r.s[s],tgt=PG[s]*n/SUBN[s],pct=Math.round(got/tgt*100);return {r,s,n,got,tgt,pct}}
 function finishSub(){clearInterval(tick);cur.used=Math.min(cur.dur,Date.now()-cur.start);const x=subRes();
- const h=store.get("to-sub",{});h[x.s]={pct:x.pct,n:x.n,at:Date.now()};store.set("to-sub",h);hit("web_sub_selesai_"+x.s);renderSub(true)}
+ const h=store.get("to-sub",{});h[x.s]={pct:x.pct,n:x.n,at:Date.now()};store.set("to-sub",h);hit("web_sub_selesai_"+x.s);if(!store.get("to-hari",null))setHari({TIU:"A",TWK:"B",TKP:"C"}[x.s],"sub");renderSub(true)}
 function renderSub(fresh){const {r,s,n,got,tgt,pct}=subRes(),c=r.c[s],ok=got>=tgt,f1=v=>v.toLocaleString("id-ID",{maximumFractionDigits:1});
  const tops=Object.entries(r.top).map(([k,v])=>{const [t,ref,sb]=k.split("|");return {t,ref,s:sb,p:v.got/v.max}}).sort((a,b)=>a.p-b.p).filter(t=>t.p<1).slice(0,3);
  const nx=(ready.find(k=>!(hist[k]||[]).length))||ready[0]||1,oth=["TWK","TIU","TKP"].filter(k=>k!==s);
@@ -417,12 +417,12 @@ function renderSub(fresh){const {r,s,n,got,tgt,pct}=subRes(),c=r.c[s],ok=got>=tg
  <section class="card" style="margin-top:0"><span class="mut">Nilai ${s}</span><div class="total">${got}<small>/${n*5}</small></div><p class="mut" style="margin:0 0 6px;font-size:14px">Waktu ${fmtT(cur.used||0)} dari ${fmtT(cur.dur)}</p>
   <div class="kr"><span class="chip ${s}">${s}</span><span>${line}</span><span class="tag ${ok?"ok":"no"}">${ok?"Sesuai target":"Perlu ditambal"}</span></div>
   <p class="mut" style="font-size:13px;margin:10px 0 0">Target = ambang batas ${s} (${PG[s]} dari ${SUBN[s]} soal, KepmenPANRB 674/2026) disetarakan ke ${n} soal, yaitu ${f1(tgt)}. Nilaimu ${pct}% dari target.${n<SUBN[s]?" Makin banyak soal, makin akurat gambarannya.":""}</p></section>
- ${tops.length?`<div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0 0 8px">${tops.map(t=>`<span class="chip ${t.s}">${t.s}</span> ${esc(t.t)} (ebook ${t.ref})`).join(" · ")}</p><a class="btn gh" href="${EBOOK}" target="_blank" rel="noopener">Lihat ebook SKD Tanpa Drama</a></div>`:""}
+ <div class="card hr"></div>
  <div class="card"><h3>Lanjut latihan</h3><div class="ract" style="margin-top:6px"><button class="btn" id="sAgain">Ulangi ${s} (soal baru)</button>${oth.map(k=>`<button class="btn gh" data-o="${k}">Coba ${k}</button>`).join("")}<button class="btn gh" id="sFull">Tryout #${nx} (110 soal)</button><button class="btn gh" id="toRev">Pembahasan</button></div></div>
  <p class="note">Latihan per subtes tidak masuk peringkat. Skor ini dari soal latihan @asn.motion, bukan prediksi resmi.</p>`;
  $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("sAgain").onclick=()=>{subSel={s,n};startSub()};
  $("resIn").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{subSel={s:b.dataset.o,n:10};startSub()});
- $("sFull").onclick=()=>{hit("web_sub_ke_tryout");openPrep(nx)};show("result");if(fresh)toast("Latihan "+s+" selesai. Cek pembahasannya, yuk.")}
+ $("sFull").onclick=()=>{hit("web_sub_ke_tryout");openPrep(nx)};bindHari();show("result");if(fresh)toast("Latihan "+s+" selesai. Cek pembahasannya, yuk.")}
 function jalur(s){const p={TWK:s.TWK/PG.TWK*100,TIU:s.TIU/PG.TIU*100,TKP:s.TKP/PG.TKP*100};const v=Object.values(p),mn=Math.min(...v),mx=Math.max(...v);
  if(mx-mn<=10)return {j:"D",name:"Seimbang",why:"Persen ketiga subtesmu beda tipis."};const w=Object.keys(p).find(k=>p[k]===mn);
  return {j:{TIU:"A",TWK:"B",TKP:"C"}[w],name:"Fokus "+w,why:w+" paling jauh dari ambang batasnya ("+Math.round(mn)+"%)."}}
@@ -447,6 +447,7 @@ async function renderHome(){
  $("kilatBox").innerHTML=kilatCard();$("kilGo").onclick=startKilat;$("kilatBox").hidden=!store.get("to-kilat",{})[wibDay()];bindSub();
  bindHari();survei();$("heroKilat").onclick=()=>{hit("web_hero_kilat");startKilat()};
  document.querySelectorAll(".jalur a").forEach(a=>a.onclick=e=>{e.preventDefault();hit("web_jalur_"+a.dataset.j.replace("Box",""));const t=$(a.dataset.j);if(t.hidden){startKilat();return}t.scrollIntoView({behavior:"smooth",block:"start"})});
+ if(location.hash==="#tkp"){history.replaceState(null,"",location.pathname);hit("web_dm_tkp");subSel={s:"TKP",n:10};startSub();return}
  if(location.hash==="#subtes")setTimeout(()=>$("subBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
  if(location.hash==="#kilat")setTimeout(()=>$("kilatBox").scrollIntoView({behavior:"smooth",block:"center"}),300);
  $("pkgs").querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>openPrep(+b.dataset.start));
