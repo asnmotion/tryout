@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .hr{border-color:var(--or)!important;box-shadow:0 5px 0 var(--ors)!important}.hr h3{font-size:22px;margin:6px 0 2px;line-height:1.2}.hr .t0{font-size:14px;margin:0 0 6px;color:var(--muted)}
 .hrp{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin:10px 0 4px}.hrp span{flex:1;height:9px;background:var(--line);border-radius:9px;overflow:hidden}.hrp i{display:block;height:100%;background:var(--grn);transition:width .25s}
 .ht{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);cursor:pointer;align-items:start}.ht input{width:28px;height:28px;margin:0;accent-color:var(--grn)}.ht b{display:block;line-height:1.35}.ht small{font-size:13px;color:var(--muted)}.ht.ok b{text-decoration:line-through;opacity:.6}
-.hr .lat{margin:12px 0 4px;width:100%}.hl{margin-top:16px;background:var(--card2);border-radius:18px;padding:16px}.hl>b{font-size:17px;line-height:1.3;display:block}.hl ul{list-style:none;padding:0;margin:10px 0 12px;font-size:14px}.hl li{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.hl li b{color:var(--muted);font-size:13px;padding-top:1px}
+.hr .hgo{width:100%;text-align:center;margin-top:14px;display:block}.h1l{margin:8px 0 0;padding-left:22px;font-weight:600}.h1l li{padding:5px 0}.hl0 a{display:block;text-align:center;font-weight:700;font-size:14px;padding:14px 0 0}#hrHome{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit;border-color:var(--or);font-size:22px}#hrHome[hidden]{display:none}#hrHome b{display:block;font-size:17px}#hrHome small{display:block;font-size:14px;color:var(--muted)}.tpt td:first-child small{display:block;color:var(--muted);font-size:12.5px}.tpt th,.tpt td{padding:8px 4px}.hl{margin-top:16px;background:var(--card2);border-radius:18px;padding:16px}.hl>b{font-size:17px;line-height:1.3;display:block}.hl ul{list-style:none;padding:0;margin:10px 0 12px;font-size:14px}.hl li{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.hl li b{color:var(--muted);font-size:13px;padding-top:1px}
 .hl .btn{width:100%;text-align:center}.hl .alt{display:block;text-align:center;font-weight:700;font-size:14px;padding:12px 0 2px}.hl p{font-size:13px;color:var(--muted);margin:8px 0 0}
 .sv{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.sv b{display:block;margin-bottom:9px}.sv div{display:flex;flex-wrap:wrap;gap:8px}.sv button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}.sv button:hover{border-color:var(--or)}.sv p{margin:0}
 .xstrip{margin-top:20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:3px solid var(--or);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--ors)}
@@ -127,6 +127,7 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
   </div>
  </section>
  <div id="resume" hidden></div>
+ <a id="hrHome" class="card" href="/belajar/" hidden></a>
  <div class="pk hr" id="hariBox" style="display:block;margin-top:16px" hidden></div>
  <div id="kilatBox"></div>
  <div id="subBox"></div>
@@ -337,20 +338,19 @@ function score(pkg,ans){const s={TWK:0,TIU:0,TKP:0},c={TWK:[0,0,0],TIU:[0,0,0],T
 const HARI={"A":{"n":"Fokus TIU","d":[[["TIU","Berhitung cepat: persen, pecahan, kali 11","4.5"],["TWK","Pancasila: sejarah, rumusan, Proklamasi","3.1–3.2"]],[["TIU","Deret angka","4.6"],["TKP","Enam aspek + ciri jawaban nilai 5","5.1–5.2"]],[["TIU","Silogisme & ingkaran","4.2"],["TIU","Soal cerita 1: senilai, pekerja, umur, rata-rata","4.8"]],[["TWK","Garuda, sila, nilai Pancasila + UUD 1945","3.3–3.5"],["TIU","Serial & analogi gambar","4.9"]],[["TKP","Pelayanan publik & jejaring kerja","5.4"],["TIU","Latihan campuran 20 soal: topik Hari 1–5, 45 dtk/soal",""]]]},"B":{"n":"Fokus TWK","d":[[["TWK","Sejarah Pancasila & rumusan 3 tokoh","3.1–3.2"],["TIU","Berhitung cepat & deret angka","4.5–4.6"]],[["TWK","Detik-detik Proklamasi & sidang PPKI","3.1"],["TKP","Enam aspek + ciri jawaban nilai 5","5.1–5.2"]],[["TWK","Garuda, sila, & nilai Pancasila","3.3–3.4"],["TWK","UUD 1945: pembukaan & pasal penting","3.5"]],[["TIU","Silogisme, ingkaran, penalaran induktif","4.2–4.3"],["TWK","Lembaga negara & perjalanan konstitusi","3.5"]],[["TKP","Pelayanan publik & jejaring kerja","5.4"],["TWK","Ulang Hari 1–5: gambar ulang semua mind map dari ingatan",""]]]},"C":{"n":"Fokus TKP","d":[[["TKP","Enam aspek TKP & skala nilai 1–5","5.1"],["TWK","Pancasila: sejarah, rumusan, Proklamasi","3.1–3.2"]],[["TKP","Lima ciri jawaban bernilai 5 (PSPKA)","5.2"],["TIU","Berhitung cepat & deret angka","4.5–4.6"]],[["TKP","Latihan 20 soal: tulis alasan kenapa pilihanmu bernilai 5","5.2"],["TKP","Aspek pelayanan publik","5.4"]],[["TWK","Garuda, sila, nilai Pancasila + UUD 1945","3.3–3.5"],["TKP","Aspek jejaring kerja","5.4"]],[["TIU","Silogisme, ingkaran, penalaran induktif","4.2–4.3"],["TKP","Aspek sosial budaya","5.4"]]]},"D":{"n":"Seimbang","d":[[["TIU","Berhitung cepat: persen, pecahan, kali 11","4.5"],["TWK","Sejarah Pancasila, rumusan 3 tokoh, Proklamasi","3.1–3.2"]],[["TKP","Enam aspek + ciri jawaban nilai 5","5.1–5.2"],["TIU","Deret angka","4.6"]],[["TWK","Garuda, sila, & nilai Pancasila","3.3–3.4"],["TIU","Silogisme & ingkaran","4.2"]],[["TWK","UUD 1945: pembukaan & pasal penting","3.5"],["TKP","Pelayanan publik & jejaring kerja","5.4"]],[["TIU","Soal cerita 1: senilai, pekerja, umur, rata-rata","4.8"],["TWK","Lembaga negara & perjalanan konstitusi","3.5"]]]}};
 const SJ={TIU:"A",TWK:"B",TKP:"C"};
 function setHari(j,src){const o=store.get("to-hari",null);if(!o||o.j!==j)store.set("to-hari",{j,src,c:[0,0,0]});else{o.src=src;store.set("to-hari",o)}}
-function hariHTML(){const o=store.get("to-hari",null);if(!o)return"";const J=HARI[o.j],d=J.d,n=o.c.filter(Boolean).length;
- const t=(i,b,sm)=>`<label class="ht ${o.c[i]?"ok":""}"><input type="checkbox" data-hc="${i}" ${o.c[i]?"checked":""}><span>${b}<small>${sm}</small></span></label>`;
- const m=i=>t(i,`<b><span class="chip ${d[0][i][0]}">${d[0][i][0]}</span> ${esc(d[0][i][1])}</b>`,`30 menit · dibahas di ebook ${d[0][i][2]}`);
- return `<span class="tag go">Gratis · Jalur ${o.j} ${J.n}</span><h3>Hari ini belajar apa?</h3><p class="t0">${o.src==="kilat"?"Dipilih dari 10 soal tadi. Ini petunjuk awal, tryout penuh lebih akurat.":"Dipilih dari skor tryout-mu."} Total ±75 menit, boleh dicicil.</p>
- <div class="hrp"><span><i style="width:${n/3*100}%"></i></span>${n===3?"Hari 1 beres 🎉":n+"/3 selesai"}</div>
- ${m(0)}${m(1)}${t(2,"<b>Tutup catatan, tulis ulang inti 2 topik tadi</b>","15 menit · yang lupa, itu yang diulang besok")}
- <button class="btn gh lat" data-hl="${d[0][0][0]}">Latih 10 soal ${d[0][0][0]} (gratis)</button>
- <div class="hl"><b>${n===3?"Hari 1 beres. Besok belajar apa?":"Besok belajar apa? Sudah ada urutannya."}</b><ul>${[1,2].map(i=>`<li><b>Hari ${i+1}</b><span>${d[i].map(x=>esc(x[1])).join("<br>")}</span></li>`).join("")}<li><b>Hari 4–30</b><span>🔒 Sisa materi, 4 tryout, tambal yang salah, sampai H-1</span></li></ul>
- <a class="btn" data-hb="bundle" href="${BUNDLE}" target="_blank" rel="noopener">Lanjut ke Hari 2 · Rp59.000</a><p style="text-align:center">Isi Bundle: planner kasih tahu topiknya, ebook jelasin dari nol.</p><a class="alt" data-hb="planner" href="${PLANNER}" target="_blank" rel="noopener">Planner saja Rp15.000</a>
+function hariHTML(){const o=store.get("to-hari",null);if(!o)return"";const J=HARI[o.j],d=J.d,n=o.c.filter(Boolean).length,sb={A:"TIU",B:"TWK",C:"TKP"}[o.j];
+ const bd=k=>`<a class="${k?"btn":"alt"}" data-hb="bundle" href="${BUNDLE}" target="_blank" rel="noopener">${k?"Lanjut Hari 2–30 · Rp59.000":"Mau langsung lengkap? Lihat Bundle Rp59.000"}</a>`;
+ if(n<3)return `<span class="tag go">Gratis · ±20 menit</span><h3>${sb?`Yang perlu ditambal dulu: ${sb}`:"Tiga subtesmu cukup seimbang"}</h3><p class="t0">${o.src==="kilat"?"Ini petunjuk awal dari 10 soal tadi.":"Dipilih dari skor tryout-mu."} Hari 1-mu sudah kusiapkan, materinya langsung ada di dalam:</p>
+ <ol class="h1l">${d[0].map(x=>`<li><span class="chip ${x[0]}">${x[0]}</span> ${esc(x[1])}</li>`).join("")}<li>Ingat lagi tanpa catatan</li></ol>
+ <a class="btn hgo" data-hm href="/belajar/">${n?"Lanjutkan Hari 1":"Mulai Hari 1, gratis"}</a><div class="hl0">${bd(0)}</div>`;
+ return `<span class="tag go">Hari 1 beres 🎉</span><h3>Besok belajar apa?</h3><div class="hl" style="margin-top:10px"><ul style="margin-top:0">${[1,2].map(i=>`<li><b>Hari ${i+1}</b><span>${d[i].map(x=>esc(x[1])).join("<br>")}</span></li>`).join("")}<li><b>Hari 4–30</b><span>🔒 Sisa materi, 4 tryout, tambal yang salah, sampai H-1</span></li></ul>
+ ${bd(1)}<p style="text-align:center">Isi Bundle: planner kasih tahu topiknya, ebook jelasin dari nol.</p><a class="alt" data-hb="planner" href="${PLANNER}" target="_blank" rel="noopener">Planner saja Rp15.000</a>
  <p>Sudah punya jadwal dan skormu aman di tiga subtes? Kamu nggak perlu beli. Tryout gratisnya cukup.</p></div>`}
 function bindHari(){document.querySelectorAll(".hr").forEach(el=>{el.innerHTML=hariHTML();el.hidden=!el.innerHTML;
- el.querySelectorAll("[data-hc]").forEach(x=>x.onchange=()=>{const o=store.get("to-hari",null);o.c[+x.dataset.hc]=x.checked?1:0;store.set("to-hari",o);if(x.checked){hit("web_hari1_centang"+(+x.dataset.hc+1));if(o.c.every(Boolean))hit("web_hari1_beres")}bindHari()});
- el.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>{hit("web_hari1_latih");subSel={s:b.dataset.hl,n:10};startSub()});
- el.querySelectorAll("[data-hb]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_ke_"+a.dataset.hb)))})}
+ el.querySelectorAll("[data-hm]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_mulai")));
+ el.querySelectorAll("[data-hb]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_ke_"+a.dataset.hb)))});
+ const h=$("hrHome"),o=store.get("to-hari",null);if(h){const n=o?o.c.filter(Boolean).length:0;h.hidden=!o;if(o)h.innerHTML=`<span><b>${n>2?"Hari 1 beres 🎉":n?"Lanjutkan Hari 1":"Hari 1-mu sudah siap"}</b><small>${n>2?"Lihat besok belajar apa":n?n+" dari 3 langkah selesai":"Gratis · ±20 menit"}</small></span><span aria-hidden="true">›</span>`}}
+addEventListener("pageshow",e=>{if(e.persisted)bindHari()});
 // ---------- latihan kilat (10 soal, 10 menit, soal ganti tiap hari; tidak masuk peringkat)
 const KDUR=10*60*1000;
 const wibDay=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
@@ -517,18 +517,19 @@ function renderResult(fresh){const r=score(P,cur.ans),jl=jalur(r.s),nick=store.g
   <div class="meter" aria-label="Skor ${s}"><i style="width:${pct}%;background:var(--${s.toLowerCase()})"></i><s style="left:${th}%"></s></div>
   <small>Ambang ${PG[s]}${ok?"":` · kurang ${PG[s]-r.s[s]} poin`} · ${s==="TKP"?`${c[0]} dijawab, ${c[2]} kosong`:`benar ${c[0]}, salah ${c[1]}, kosong ${c[2]}`}</small></div>`};
  const tops=Object.entries(r.top).map(([k,v])=>{const [t,ref,s]=k.split("|");return {t,ref,s,...v,p:v.got/v.max}}).sort((a,b)=>a.p-b.p);
- const weak=tops.slice(0,3),wk3=["TWK","TIU","TKP"].sort((a,b)=>r.s[a]/PG[a]-r.s[b]/PG[b])[0];
+ const wk3=["TWK","TIU","TKP"].sort((a,b)=>r.s[a]/PG[a]-r.s[b]/PG[b])[0];
+ const tr=t=>`<tr><td>${esc(t.t)}<small>Subbab ${t.ref}</small></td><td><span class="chip ${t.s}">${t.s}</span></td><td class="n"><span class="acc" style="width:${Math.round(t.p*50)}px"></span>${Math.round(t.p*100)}%</td></tr>`;
  $("resIn").innerHTML=`<div class="top" style="margin-bottom:14px"><button class="btn gh" id="back1">‹ Beranda</button><span class="cd">Tryout #${cur.n}${cur.mode==="lat"?" · latihan":""}</span></div>
  <section class="rh"><div><span class="mut">${nick?esc(nick)+", skor":"Skor"} SKD-mu</span><div class="total">${r.tot}<small>/550</small></div>
   <span class="status ${r.pass?"ok":"no"}">${r.pass?"Lolos ambang batas umum 🎉":"Belum lolos ambang batas"}</span>
   <p class="mut" style="font-size:14px;margin:10px 0 0">Waktu ${fmtT(cur.used||0)}${cur.mode==="sim"?" dari 100:00":""}. ${r.pass?"Ingat, yang lanjut SKB maksimal 3× kebutuhan formasi, jadi kejar skor setinggi mungkin.":"Tidak apa-apa, ini justru gunanya tryout: kelihatan bagian mana yang perlu ditambal."}</p></div>
   <div class="subs">${["TWK","TIU","TKP"].map(sb).join("")}</div></section>
- <div id="rankBox"></div>
- <div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0">Urut dari yang paling rendah. Pelajari subbab ebook yang disebut, lalu ulangi paketnya.</p>
-  <table><thead><tr><th>Topik</th><th>Subtes</th><th>Ebook</th><th class="n">Capaian</th></tr></thead><tbody>${tops.map(t=>`<tr><td>${esc(t.t)}</td><td><span class="chip ${t.s}">${t.s}</span></td><td>${t.ref}</td><td class="n"><span class="acc" style="width:${Math.round(t.p*60)}px"></span>${Math.round(t.p*100)}%</td></tr>`).join("")}</tbody></table></div>
- <div class="card" style="border-color:var(--or)"><h3>Tambal ${wk3}, mulai dari sini</h3><p style="margin:2px 0 12px">Subtes yang paling jauh dari ambang batasnya: <span class="chip ${wk3}">${wk3}</span>. Topik terlemahmu (${weak.map(w=>esc(w.t)).join(", ")}) dibahas di <b>Ebook SKD Tanpa Drama</b> subbab ${[...new Set(weak.map(w=>w.ref))].join(", ")}.</p>
-  <div class="ract" style="margin-top:0"><a class="btn" id="rEbook" href="${EBOOK}" target="_blank" rel="noopener">Lihat Ebook SKD Tanpa Drama</a><button class="btn gh" id="rSub">Latih ${wk3} 10 soal (gratis)</button></div></div>
  <div class="card hr"></div>
+ <div id="rankBox"></div>
+ <div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0">Lima yang paling rendah di tryout ini.</p>
+  <table class="tpt"><thead><tr><th>Topik</th><th>Subtes</th><th class="n">Capaian</th></tr></thead><tbody>${tops.slice(0,5).map(tr).join("")}</tbody></table>
+  <details><summary style="cursor:pointer;font-weight:700;padding:12px 0">Lihat ${tops.length-5} topik lainnya</summary><table class="tpt"><tbody>${tops.slice(5).map(tr).join("")}</tbody></table></details>
+  <div class="ract" style="margin-top:6px"><button class="btn gh" id="rSub">Latih ${wk3} 10 soal (gratis)</button></div><p class="mut" style="font-size:14px;margin:12px 0 0">Nomor subbab merujuk ke <a id="rEbook" href="${EBOOK}" target="_blank" rel="noopener">Ebook SKD Tanpa Drama</a>.</p></div>
  <div id="mailBox"></div>
  <div class="ract"><button class="btn dk" id="toRev">Lihat pembahasan 110 soal</button><button class="btn gh" id="again">Ulangi paket ini</button>${ready.includes(cur.n+1)?`<button class="btn gh" id="nextPk">Lanjut Tryout #${cur.n+1}</button>`:""}</div>
  <p class="note">Skor ini dari soal latihan @asn.motion, bukan prediksi resmi. Gunakan untuk melihat pola kekuatan dan kelemahanmu.</p>`;
