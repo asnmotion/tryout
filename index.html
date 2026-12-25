@@ -339,16 +339,14 @@ const HARI={"A":{"n":"Fokus TIU","d":[[["TIU","Berhitung cepat: persen, pecahan,
 const SJ={TIU:"A",TWK:"B",TKP:"C"};
 function setHari(j,src){const o=store.get("to-hari",null);if(!o||o.j!==j)store.set("to-hari",{j,src,c:[0,0,0]});else{o.src=src;store.set("to-hari",o)}}
 function hariHTML(){const o=store.get("to-hari",null);if(!o)return"";const J=HARI[o.j],d=J.d,n=o.c.filter(Boolean).length,sb={A:"TIU",B:"TWK",C:"TKP"}[o.j];
- if(n<3)return `<span class="tag go">±20 menit</span><h3>${n?"Lanjutkan Hari 1-mu":sb?o.src==="sub"?`Biar ${sb}-mu makin kuat`:`Yang perlu ditambal dulu: ${sb}`:"Tiga subtesmu cukup seimbang"}</h3><p class="t0">${n?n+" dari 3 langkah sudah selesai.":o.src==="kilat"?"Ini petunjuk awal dari 10 soal tadi.":o.src==="sub"?"Lanjutan dari latihanmu barusan.":"Dipilih dari skor tryout-mu."}${n?"":" Hari 1-mu sudah kusiapkan, materinya langsung ada di dalam:"}</p>
- <ol class="h1l">${d[0].map(x=>`<li><span class="chip ${x[0]}">${x[0]}</span> ${esc(x[1])}</li>`).join("")}<li>Ingat lagi tanpa catatan</li></ol>
- <a class="btn hgo" data-hm href="/belajar/">${n?"Lanjutkan Hari 1":"Mulai Hari 1"}</a>`;
- return `<span class="tag go">Hari 1 beres 🎉</span><h3>Besok belajar apa?</h3><div class="hl" style="margin-top:10px"><ul style="margin-top:0">${[1,2].map(i=>`<li><b>Hari ${i+1}</b><span>${d[i].map(x=>esc(x[1])).join("<br>")}</span></li>`).join("")}<li><b>Hari 4–30</b><span>🔒 Sisa materi, 4 tryout, tambal yang salah, sampai H-1</span></li></ul>
- <a class="btn" data-hb="bundle" href="${BUNDLE}" target="_blank" rel="noopener">Lanjut Hari 2–30 · Rp59.000</a><p style="text-align:center">Isi Bundle: planner kasih tahu topiknya, ebook jelasin dari nol.</p><a class="alt" data-hb="planner" href="${PLANNER}" target="_blank" rel="noopener">Planner saja Rp15.000</a>
- <p>Sudah punya jadwal dan skormu aman di tiga subtes? Kamu nggak perlu beli. Tryout gratisnya cukup.</p></div>`}
+ if(n<3)return `<span class="tag go">Belajar singkat · ±20 menit</span><h3>${n?"Lanjutkan belajarmu":sb?`Yuk belajar, mulai dari ${sb}`:"Yuk belajar, tiga subtes sekaligus"}</h3><p class="t0">${n?n+" dari 3 langkah sudah selesai.":o.src==="kilat"?sb+" yang paling jauh dari target di 10 soal tadi.":o.src==="sub"?"Lanjutan dari latihanmu barusan.":sb?sb+" yang paling perlu ditambal dari skor tryout-mu.":"Skor tiga subtesmu cukup seimbang."}${n?"":" Materinya kartu pendek pakai bahasa bayi, lalu 3 soal tiap topik:"}</p>
+ <ol class="h1l">${d[0].map(x=>`<li><span class="chip ${x[0]}">${x[0]}</span> ${esc(x[1])}</li>`).join("")}<li>Tes ingatan singkat</li></ol>
+ <a class="btn hgo" data-hm href="/belajar/">${n?"Lanjutkan belajar":"Mulai belajar"}</a>`;
+ return `<span class="tag go">Belajar pertamamu selesai 🎉</span><h3>Besok belajar apa?</h3><p class="t0">Yang tadi itu hari pertama dari rencana belajar 30 hari. Lanjutannya:</p><ol class="h1l">${d[1].map(x=>`<li><span class="chip ${x[0]}">${x[0]}</span> ${esc(x[1])}</li>`).join("")}</ol><a class="btn hgo" href="/belajar/">Lihat bocoran Hari 2</a>`}
 function bindHari(){document.querySelectorAll(".hr").forEach(el=>{el.innerHTML=hariHTML();el.hidden=!el.innerHTML;
  el.querySelectorAll("[data-hm]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_mulai")));
  el.querySelectorAll("[data-hb]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_ke_"+a.dataset.hb)))});
- const h=$("hrHome"),o=store.get("to-hari",null);if(h){const n=o?o.c.filter(Boolean).length:0;h.hidden=!o;if(o)h.innerHTML=`<span><b>${n>2?"Hari 1 beres 🎉":n?"Lanjutkan Hari 1":"Hari 1-mu sudah siap"}</b><small>${n>2?"Lihat besok belajar apa":n?n+" dari 3 langkah selesai":"±20 menit"}</small></span><span aria-hidden="true">›</span>`}}
+ const h=$("hrHome"),o=store.get("to-hari",null);if(h){const n=o?o.c.filter(Boolean).length:0;h.hidden=!o;if(o)h.innerHTML=`<span><b>${n>2?"Belajar pertamamu selesai 🎉":n?"Lanjutkan belajarmu":"Yuk belajar, "+({A:"mulai dari TIU",B:"mulai dari TWK",C:"mulai dari TKP"}[o.j]||"tiga subtes sekaligus")}</b><small>${n>2?"Lihat besok belajar apa":n?n+" dari 3 langkah selesai":"±20 menit, pakai bahasa bayi"}</small></span><span aria-hidden="true">›</span>`}}
 addEventListener("pageshow",e=>{if(e.persisted)bindHari()});
 // ---------- latihan kilat (10 soal, 10 menit, soal ganti tiap hari; tidak masuk peringkat)
 const KDUR=10*60*1000;
