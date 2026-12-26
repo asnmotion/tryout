@@ -53,6 +53,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .hr{border-color:var(--or)!important;box-shadow:0 5px 0 var(--ors)!important}.hr h3{font-size:22px;margin:6px 0 2px;line-height:1.2}.hr .t0{font-size:14px;margin:0 0 6px;color:var(--muted)}
 .hrp{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin:10px 0 4px}.hrp span{flex:1;height:9px;background:var(--line);border-radius:9px;overflow:hidden}.hrp i{display:block;height:100%;background:var(--grn);transition:width .25s}
 .ht{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);cursor:pointer;align-items:start}.ht input{width:28px;height:28px;margin:0;accent-color:var(--grn)}.ht b{display:block;line-height:1.35}.ht small{font-size:13px;color:var(--muted)}.ht.ok b{text-decoration:line-through;opacity:.6}
+.hs h2{font-size:clamp(27px,7.6vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.hb{margin:0 0 14px}.hb .l{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;margin-bottom:6px}.hb .l b{font-weight:800}.hb .t{position:relative;height:16px;background:var(--line);border-radius:8px}.hb .t i{display:block;height:100%;border-radius:8px;min-width:6px}.hb .t u{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.hq{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px}.hq h3{margin:0 0 8px;font-size:17px;font-weight:800}.hq .s{margin:0 0 12px;font-size:16px;line-height:1.45}
+.hq .j{border-radius:14px;padding:9px 12px;margin-top:8px;font-size:15px;line-height:1.4;font-weight:600;border:2px solid var(--line)}.hq .j small{display:block;font-size:13px;font-weight:700;color:var(--muted)}.hq .j.ya{border-color:var(--grn)}.hq .j.bk{border-color:var(--red)}.hq .k{margin:12px 0 0;font-size:15px;line-height:1.5}
+.hgw{position:sticky;bottom:0;z-index:3;margin:0 -4px;padding:26px 4px 14px;background:linear-gradient(transparent,var(--bg) 24px)}
+.hgo2{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:64px;width:100%;font-size:20px!important;line-height:1.2;text-align:center}.hgo2 small{font-size:14px;font-weight:600;margin-top:2px}
+.hlk{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;background:none;border:0;font:inherit;font-weight:700;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.hdt{margin-top:14px;font-size:14px;color:var(--muted)}.hdt summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.hdt p{margin:0 0 8px}
 .hr .hgo{width:100%;text-align:center;margin-top:14px;display:block}.h1l{margin:8px 0 0;padding-left:22px;font-weight:600}.h1l li{padding:5px 0}#hrHome{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit;border-color:var(--or);font-size:22px}#hrHome[hidden]{display:none}#hrHome b{display:block;font-size:17px}#hrHome small{display:block;font-size:14px;color:var(--muted)}.tpt td:first-child small{display:block;color:var(--muted);font-size:12.5px}.tpt th,.tpt td{padding:8px 4px}.hl{margin-top:16px;background:var(--card2);border-radius:18px;padding:16px}.hl>b{font-size:17px;line-height:1.3;display:block}.hl ul{list-style:none;padding:0;margin:10px 0 12px;font-size:14px}.hl li{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.hl li b{color:var(--muted);font-size:13px;padding-top:1px}
 .hl .btn{width:100%;text-align:center}.hl .alt{display:block;text-align:center;font-weight:700;font-size:14px;padding:12px 0 2px}.hl p{font-size:13px;color:var(--muted);margin:8px 0 0}
 .sv{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.sv b{display:block;margin-bottom:9px}.sv div{display:flex;flex-wrap:wrap;gap:8px}.sv button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}.sv button:hover{border-color:var(--or)}.sv p{margin:0}
@@ -347,7 +355,7 @@ function bindHari(){document.querySelectorAll(".hr").forEach(el=>{el.innerHTML=h
  el.querySelectorAll("[data-hm]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_mulai")));
  el.querySelectorAll("[data-hb]").forEach(a=>a.addEventListener("click",()=>hit("web_hari1_ke_"+a.dataset.hb)))});
  const h=$("hrHome"),o=store.get("to-hari",null);if(h){const n=o?o.c.filter(Boolean).length:0;h.hidden=!o;if(o)h.innerHTML=`<span><b>${n>2?"Belajar pertamamu selesai 🎉":n?"Lanjutkan belajarmu":"Yuk belajar, "+({A:"mulai dari TIU",B:"mulai dari TWK",C:"mulai dari TKP"}[o.j]||"tiga subtes sekaligus")}</b><small>${n>2?"Lihat besok belajar apa":n?n+" dari 3 langkah selesai":"±20 menit, pakai bahasa bayi"}</small></span><span aria-hidden="true">›</span>`}}
-addEventListener("pageshow",e=>{if(e.persisted)bindHari()});
+addEventListener("pageshow",e=>{if(e.persisted){bindHari();if($("hGo")){$("hGo").parentNode.outerHTML=hGo()}}});
 // ---------- latihan kilat (10 soal, 10 menit, soal ganti tiap hari; tidak masuk peringkat)
 const KDUR=10*60*1000;
 const wibDay=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
@@ -365,25 +373,35 @@ async function startKilat(){let pk;try{pk=await buildKilat(wibDay())}catch(e){to
 function finishKilat(){clearInterval(tick);cur.used=Math.min(KDUR,Date.now()-cur.start);const r=score(P,cur.ans);
  const kh=store.get("to-kilat",{}),ok=r.c.TWK[0]+r.c.TIU[0];kh[cur.day]={ok,tkp:r.s.TKP,at:Date.now()};
  Object.keys(kh).sort().slice(0,-14).forEach(k=>delete kh[k]);store.set("to-kilat",kh);hit("web_kilat_selesai");renderKilat(true)}
+// bagian atas halaman hasil: nilai, satu jawaban yang paling menurunkan nilai, satu tombol belajar
+const WS={TWK:"var(--twk)",TIU:"var(--tiu)",TKP:"var(--tkp)"};
+function hBar(nm,txt,val,tg){return `<div class="hb"><div class="l"><b>${nm}</b><span>${txt}</span></div><div class="t"><i style="width:${Math.min(100,val*100)}%;background:${WS[nm]}"></i><u style="left:${tg*100}%"></u></div></div>`}
+function hSoal(sub){const nl=q=>q.replace(/<br>/g," ").replace(/<[^>]*>/g,"").length,K=P.items.map((q,k)=>{const a=cur.ans[k];return {q,k,a,v:a==null?0:q.sub==="TKP"?q.w[a]:a===q.key?5:0}}).filter(x=>x.q.sub===sub&&x.v<5);
+ if(!K.length)return "";const ok=K.filter(x=>!/<(svg|img|table)/.test(x.q.q+x.q.opts.join(""))&&nl(x.q.q)<=230&&nl(x.q.exp)<=260),isi=ok.filter(x=>x.a!=null),L0=isi.length?isi:ok;
+ if(!L0.length)return `<section class="hq"><h3>${K.length} soal ${sub} belum tepat</h3><p class="s" style="margin:0">Lihat jawaban dan alasannya di pembahasan.</p></section>`;
+ const x=L0.sort((m,n)=>m.v-n.v||nl(m.q.q)-nl(n.q.q))[0],q=x.q,bn=sub==="TKP"?q.w.indexOf(5):q.key,tk=sub==="TKP";
+ return `<section class="hq"><h3>${x.a==null?"Soal ini kosong, jadi nilainya 0":"Ini yang paling menurunkan nilaimu"}</h3><p class="s">${q.q}</p>${x.a==null?"":`<div class="j bk"><small>Jawabanmu${tk?", nilai "+x.v:""}</small>${q.opts[x.a]}</div>`}<div class="j ya"><small>${tk?"Yang bernilai 5":"Jawaban yang benar"}</small>${q.opts[bn]}</div><p class="k"><b>Kenapa?</b> ${q.exp}</p></section>`}
+function hGo(){const o=store.get("to-hari",null);if(!o)return "";const n=o.c.filter(Boolean).length,sb={A:"TIU",B:"TWK",C:"TKP"}[o.j]||"";
+ return `<div class="hgw"><a class="btn hgo2" id="hGo" href="/belajar/">${n>2?"Lihat bocoran Hari 2":(n?"Lanjutkan belajar ":"Mulai belajar ")+sb}<small>${n>2?"Belajar pertamamu sudah selesai":n?n+" dari 3 langkah selesai":"±20 menit, pakai bahasa bayi"}</small></a></div>`}
+function hBind(){const a=$("hGo");if(a){const o=store.get("to-hari",null);if(o&&o.c.filter(Boolean).length<3)a.addEventListener("click",()=>hit("web_hari1_mulai"))}$("toRev").onclick=()=>{hit("web_hasil_bahas");renderReview("all")}}
 function renderKilat(fresh){const r=score(P,cur.ans),c=r.c,nT=P.items.filter(q=>q.sub==="TKP").length||1,tkAvg=r.s.TKP/nT;
  const row=(s,got,of,ok,txt)=>`<div class="kr"><span class="chip ${s}">${s}</span><span>${txt}</span><span class="tag ${ok?"ok":"no"}">${ok?"Sesuai target":"Perlu ditambal"}</span></div>`;
  const okTWK=c.TWK[0]/3>=13/30,okTIU=c.TIU[0]/4>=16/35,okTKP=tkAvg>=166/45;
  const rt={TWK:(c.TWK[0]/3)/(13/30),TIU:(c.TIU[0]/4)/(16/35),TKP:tkAvg/(166/45)},wk=Object.keys(rt).sort((a,b)=>rt[a]-rt[b])[0];
  const tops=Object.entries(r.top).map(([k,v])=>{const [t,ref,s]=k.split("|");return {t,ref,s,p:v.got/v.max}}).sort((a,b)=>a.p-b.p).filter(t=>t.p<1).slice(0,3);
- const nx=(ready.find(n=>!(hist[n]||[]).length))||ready[0]||1;
+ const nx=(ready.find(n=>!(hist[n]||[]).length))||ready[0]||1;setHari(SJ[wk],"kilat");
  $("resIn").innerHTML=`<div class="top" style="margin-bottom:14px"><button class="btn gh" id="back1">‹ Beranda</button><span class="cd">Latihan Kilat · ${dayLbl(cur.day)}</span></div>
- <section class="card" style="margin-top:0"><span class="mut">Hasil latihan kilat</span><div class="total">${c.TWK[0]+c.TIU[0]}<small>/7 benar</small></div><p class="mut" style="margin:0 0 6px;font-size:14px">TWK + TIU · waktu ${fmtT(cur.used||0)} dari 10:00</p>
-  ${row("TWK",0,0,okTWK,`Benar <b>${c.TWK[0]}</b>/3`)}${row("TIU",0,0,okTIU,`Benar <b>${c.TIU[0]}</b>/4`)}${row("TKP",0,0,okTKP,`Rata-rata <b>${tkAvg.toLocaleString("id-ID",{maximumFractionDigits:1})}</b>/5 per soal`)}
-  <p class="mut" style="font-size:13px;margin:10px 0 0">"Sesuai target" artinya setara ambang batas umum (TWK 13 dari 30 benar, TIU 16 dari 35, TKP rata-rata ±3,7). Tapi 10 soal terlalu sedikit untuk menebak skor SKD-mu, anggap ini pemanasan.</p></section>
- <div class="card hr"></div>
- <div class="card"><h3>Mau latihan lagi?</h3><p style="margin:2px 0 12px">Dari 10 soal tadi, <span class="chip ${wk}">${wk}</span> yang paling jauh dari target. Latih 10 soal ${wk} saja dulu, sekitar 10 menit. Kalau sudah siap, lanjut simulasi penuh Tryout #${nx} (110 soal, 100 menit).</p><div class="ract" style="margin-top:0"><button class="btn gh" id="kToSub">Latih ${wk} 10 soal</button><button class="btn gh" id="kToFull">Tryout #${nx} (110 soal)</button><button class="btn gh" id="toRev">Pembahasan 10 soal</button></div></div>
+ <div class="hs"><h2>${okTWK&&okTIU&&okTKP?"Tiga subtesmu lewat target":wk+" dulu yang ditambal"}</h2>
+ ${hBar("TWK",c.TWK[0]+" dari 3 benar",c.TWK[0]/3,13/30)}${hBar("TIU",c.TIU[0]+" dari 4 benar",c.TIU[0]/4,16/35)}${hBar("TKP",r.s.TKP+" dari "+nT*5+" poin",tkAvg/5,166/225)}
+ ${hSoal(wk)}${hGo()}<button class="hlk" id="toRev">Lihat pembahasan 10 soal</button></div>
+ <div class="card"><h3>Mau latihan lagi?</h3><p style="margin:2px 0 12px">Latih 10 soal ${wk} saja, atau langsung simulasi penuh.</p><div class="ract" style="margin-top:0"><button class="btn gh" id="kToSub">Latih ${wk} 10 soal</button><button class="btn gh" id="kToFull">Tryout #${nx} (110 soal)</button></div><details class="hdt"><summary>Garis tegak di grafik itu apa?</summary><p>Itu target, setara ambang batas umum: TWK 13 dari 30 benar, TIU 16 dari 35, TKP rata-rata ±3,7 per soal. Ini baru 10 soal, jadi anggap petunjuk awal.</p></details></div>
  ${tops.length?`<div class="card"><h3>Topik yang perlu ditambal</h3><p class="mut" style="margin:0 0 8px">${tops.map(t=>`<span class="chip ${t.s}">${t.s}</span> ${esc(t.t)} (ebook ${t.ref})`).join(" · ")}</p></div>`:""}
  <div class="ract"><button class="btn gh" id="kShare">Ajak teman latihan</button></div>
  <p class="note">Soal latihan kilat berganti tiap hari (WIB) dan tidak masuk peringkat. Skor ini dari soal latihan @asn.motion, bukan prediksi resmi.</p>`;
- setHari(SJ[wk],"kilat");bindHari();if(fresh)hit("web_hari1_lihat");
- $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("kShare").onclick=shareTryout;
+ if(fresh)hit("web_hari1_lihat");hBind();
+ $("back1").onclick=renderHome;$("kShare").onclick=shareTryout;
  $("kToFull").onclick=()=>{hit("web_kilat_ke_tryout");openPrep(nx)};$("kToSub").onclick=()=>{hit("web_kilat_ke_sub");subSel={s:wk,n:10};startSub()};
- show("result");if(fresh)toast("Latihan kilat selesai. Cek pembahasannya, yuk.")}
+ show("result")}
 // ---------- latihan per subtes (acak dari semua paket; tidak masuk peringkat)
 const SUBN={TWK:30,TIU:35,TKP:45},subDur=n=>Math.ceil(100*n/110)*60000;
 let subSel={s:"TIU",n:10};
@@ -412,15 +430,14 @@ function renderSub(fresh){const {r,s,n,got,tgt,pct}=subRes(),c=r.c[s],ok=got>=tg
  const nx=(ready.find(k=>!(hist[k]||[]).length))||ready[0]||1,oth=["TWK","TIU","TKP"].filter(k=>k!==s);
  const line=s==="TKP"?`Rata-rata <b>${f1(got/n)}</b>/5 per soal · target ±${f1(PG.TKP/SUBN.TKP)}`:`Benar <b>${c[0]}</b>/${n} · salah ${c[1]} · kosong ${c[2]}`;
  $("resIn").innerHTML=`<div class="top" style="margin-bottom:14px"><button class="btn gh" id="back1">‹ Beranda</button><span class="cd">Latihan ${s} · ${n} soal</span></div>
- <section class="card" style="margin-top:0"><span class="mut">Nilai ${s}</span><div class="total">${got}<small>/${n*5}</small></div><p class="mut" style="margin:0 0 6px;font-size:14px">Waktu ${fmtT(cur.used||0)} dari ${fmtT(cur.dur)}</p>
-  <div class="kr"><span class="chip ${s}">${s}</span><span>${line}</span><span class="tag ${ok?"ok":"no"}">${ok?"Sesuai target":"Perlu ditambal"}</span></div>
-  <p class="mut" style="font-size:13px;margin:10px 0 0">Target = ambang batas ${s} (${PG[s]} dari ${SUBN[s]} soal, KepmenPANRB 674/2026) disetarakan ke ${n} soal, yaitu ${f1(tgt)}. Nilaimu ${pct}% dari target.${n<SUBN[s]?" Makin banyak soal, makin akurat gambarannya.":""}</p></section>
- <div class="card hr"></div>
- <div class="card"><h3>Lanjut latihan</h3><div class="ract" style="margin-top:6px"><button class="btn" id="sAgain">Ulangi ${s} (soal baru)</button>${oth.map(k=>`<button class="btn gh" data-o="${k}">Coba ${k}</button>`).join("")}<button class="btn gh" id="sFull">Tryout #${nx} (110 soal)</button><button class="btn gh" id="toRev">Pembahasan</button></div></div>
+ <div class="hs"><h2>${ok?s+"-mu sudah lewat target":s+"-mu kurang "+Math.ceil(tgt-got)+" poin lagi"}</h2>
+ ${hBar(s,`${got} dari ${n*5} poin, target ${Math.ceil(tgt)}`,got/(n*5),tgt/(n*5))}
+ ${hSoal(s)}${hGo()}<button class="hlk" id="toRev">Lihat semua pembahasan</button></div>
+ <div class="card"><h3>Lanjut latihan</h3><div class="ract" style="margin-top:6px"><button class="btn gh" id="sAgain">Ulangi ${s} (soal baru)</button>${oth.map(k=>`<button class="btn gh" data-o="${k}">Coba ${k}</button>`).join("")}<button class="btn gh" id="sFull">Tryout #${nx} (110 soal)</button></div><details class="hdt"><summary>Cara menghitung target</summary><p>${line}</p><p>Target = ambang batas ${s} (${PG[s]} dari ${SUBN[s]} soal, KepmenPANRB 674/2026) disetarakan ke ${n} soal, yaitu ${f1(tgt)}. Nilaimu ${pct}% dari target.${n<SUBN[s]?" Makin banyak soal, makin akurat gambarannya.":""}</p></details></div>
  <p class="note">Latihan per subtes tidak masuk peringkat. Skor ini dari soal latihan @asn.motion, bukan prediksi resmi.</p>`;
- $("back1").onclick=renderHome;$("toRev").onclick=()=>renderReview("all");$("sAgain").onclick=()=>{subSel={s,n};startSub()};
+ $("back1").onclick=renderHome;hBind();$("sAgain").onclick=()=>{subSel={s,n};startSub()};
  $("resIn").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{subSel={s:b.dataset.o,n:10};startSub()});
- $("sFull").onclick=()=>{hit("web_sub_ke_tryout");openPrep(nx)};bindHari();show("result");if(fresh)toast("Latihan "+s+" selesai. Cek pembahasannya, yuk.")}
+ $("sFull").onclick=()=>{hit("web_sub_ke_tryout");openPrep(nx)};show("result")}
 function jalur(s){const p={TWK:s.TWK/PG.TWK*100,TIU:s.TIU/PG.TIU*100,TKP:s.TKP/PG.TKP*100};const v=Object.values(p),mn=Math.min(...v),mx=Math.max(...v);
  if(mx-mn<=10)return {j:"D",name:"Seimbang",why:"Persen ketiga subtesmu beda tipis."};const w=Object.keys(p).find(k=>p[k]===mn);
  return {j:{TIU:"A",TWK:"B",TKP:"C"}[w],name:"Fokus "+w,why:w+" paling jauh dari ambang batasnya ("+Math.round(mn)+"%)."}}
