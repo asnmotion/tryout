@@ -29,9 +29,9 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 <!-- ===================== BERANDA ===================== -->
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:env(safe-area-inset-top)}.wm{font-weight:700;font-size:14px;background:#2E2116;color:#fff;border-radius:30px;padding:6px 14px;text-decoration:none}
-.cd{font-weight:800;font-size:13px;background:var(--or);border-radius:30px;padding:6px 14px;box-shadow:0 3px 0 var(--ors);white-space:nowrap}
+.cd{font-weight:800;font-size:13px;background:var(--or);color:#2E2116;border-radius:30px;padding:6px 14px;box-shadow:0 3px 0 var(--ors);white-space:nowrap}
 .hero{margin-top:18px;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px);box-shadow:0 6px 0 var(--line);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}.hero h1 span{background:var(--or);border-radius:12px;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.12;font-weight:800;text-wrap:balance}.hero h1 span{display:inline-block;margin-top:6px;background:var(--or);color:#2E2116;border-radius:12px;padding:2px 10px;line-height:1.15}
 .hero p{font-size:16px;margin:14px 0 0}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .fact{background:var(--card2);border-radius:18px;padding:14px;text-align:center}.fact b{display:block;font-size:30px;line-height:1;font-weight:800}.fact small{font-size:12px;color:var(--muted)}
 .fact.TWK b{color:var(--twk)}.fact.TIU b{color:var(--tiu)}.fact.TKP b{color:var(--tkp)}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .hprog{background:var(--card2);border-radius:18px;padding:14px}.pr-t{display:flex;justify-content:space-between;gap:8px;font-size:14px;align-items:baseline}.pr-t span{color:var(--muted);font-size:13px}
 .pr-b{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:10px 0 12px}.pr-b i{display:block;height:100%;background:var(--or)}
 .amb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.amb b{display:block;font-size:22px;line-height:1.1;font-weight:800}.amb small{font-size:11.5px;color:var(--muted)}
-.amb .TWK b{color:var(--twk)}.amb .TIU b{color:var(--tiu)}.amb .TKP b{color:var(--tkp)}.hprog .pg{margin:10px 0 0;font-size:12px}
+.amb .TWK b{color:var(--twk)}.amb .TIU b{color:light-dark(#2F6FB0,#7FB2EA)}.amb .TKP b{color:var(--tkp)}.hprog .pg{margin:10px 0 0;font-size:12px}
 .pk.next{border-color:var(--or)}
 .hr{border-color:var(--or)!important;box-shadow:0 5px 0 var(--ors)!important}.hr h3{font-size:22px;margin:6px 0 2px;line-height:1.2}.hr .t0{font-size:14px;margin:0 0 6px;color:var(--muted)}
 .hrp{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin:10px 0 4px}.hrp span{flex:1;height:9px;background:var(--line);border-radius:9px;overflow:hidden}.hrp i{display:block;height:100%;background:var(--grn);transition:width .25s}
@@ -142,9 +142,9 @@ h2.sec{font-size:24px;margin:30px 0 4px;font-weight:800}
  <h2 class="sec" id="paket">10 paket tryout penuh</h2><p class="mut" style="margin:0">110 soal · 100 menit, sama seperti SKD. Percobaan pertama mode Simulasi masuk peringkat peserta.</p>
  <div class="grid" id="pkgs"></div>
  <div class="xstrip"><div class="xs-l"><span class="xs-bd">PALING HEMAT</span><h3 id="xsH">Skor belum aman? Tambal pakai Bundle SKD</h3>
- <ul class="xs-c"><li>📘 Ebook 73 hlm</li><li>🗓️ Planner 30 hari + 8 minggu</li><li>📱 28 wallpaper hafalan</li><li>🎁 Bonus cheatsheet</li></ul>
+ <ul class="xs-c"><li>📘 Ebook 74 hlm</li><li>🗓️ Planner 30 hari + 8 minggu</li><li>📱 28 wallpaper hafalan</li><li>🎁 Bonus cheatsheet</li></ul>
  <p class="xs-n">Tiap pembahasan tryout menunjuk subbab ebook yang perlu kamu baca. File langsung ke email.</p></div>
- <div class="xs-r"><s>Rp74.000</s><b>Rp59.000</b><a class="btn" id="hBundle" href="https://lynk.id/asnmotion/27ey11exnnvv" target="_blank" rel="noopener">Ambil Bundle →</a><a class="xs-e" href="https://lynk.id/asnmotion/qkm74wx2w51j" target="_blank" rel="noopener">Ebook saja Rp49.000</a></div></div>
+ <div class="xs-r"><s>Rp74.000</s><b>Rp59.000</b><a class="btn" id="hBundle" href="/bundle/">Lihat isi Bundle</a><a class="xs-e" href="https://lynk.id/asnmotion/qkm74wx2w51j" target="_blank" rel="noopener">Ebook saja Rp49.000</a></div></div>
  <div class="sv" id="sv" hidden></div>
  <p class="note">Soal ditulis ulang oleh @asn.motion mengikuti kisi-kisi SKD 2026 (KepmenPANRB 674/2026). Ini soal latihan, bukan soal asli BKN, dan skor tryout tidak menjamin hasil SKD.</p>
 </main>
@@ -332,6 +332,7 @@ $("doRestore").onclick=async()=>{
  finally{$("doRestore").disabled=false}};
 // countdown ke SKD
 {const d=new Date(),t=new Date(2027,1,2),n=Math.ceil((t-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);$("cd").textContent=n>0?"SKD H-"+n:"SKD 2–21 Feb 2027"}
+{const a=$("hBundle");if(a)a.addEventListener("click",()=>hit("web_tryout_ke_bundle"))}
 // nama
 $("nickIn").value=store.get("to-nick","");
 $("nickSave").addEventListener("click",async()=>{$("nickSave").disabled=true;try{const n=await setNick($("nickIn").value);toast("Tersimpan. Semangat, "+(n||"pejuang NIP")+"!")}catch(e){toast(e.message)}finally{$("nickSave").disabled=false}});
